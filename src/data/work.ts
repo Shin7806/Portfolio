@@ -4,7 +4,9 @@ import sizes from './work-images.json';
 export type Shot = { base: string; alt: string; widths: [number, number]; width: number; height: number; caption?: string; phone?: boolean };
 /** A short muted clip shown beside a section's text (compact, not full width). `ratio` is width / height. */
 export type Clip = { base: string; caption: string; ratio: number };
-export type Section = { label: string; title: string; body: string[]; list?: string[]; shots?: Shot[]; clip?: Clip };
+/** A two-column fact table inside a section (e.g. Part | What it does). */
+export type Table = { columns: [string, string]; rows: [string, string][] };
+export type Section = { label: string; title: string; body: string[]; list?: string[]; shots?: Shot[]; clip?: Clip; table?: Table };
 export type Story = {
   slug: string;
   title: string;
@@ -25,6 +27,10 @@ const shot = (key: string, alt: string, caption?: string): Shot => {
   const [width, height] = known[key] ?? [1400, 875];
   return { base: `/work/${key}`, alt, widths: [700, 1400], width, height, caption };
 };
+/** Radheshyam Greenlam captures from scripts/rsgl-capture.mjs (720/1440 desktop, 390/780 phone). */
+const rg = (file: string, alt: string, phone = false): Shot => phone
+  ? { base: `/work/rsgl/${file}`, alt, widths: [390, 780], width: 780, height: 1688, phone }
+  : { base: `/work/rsgl/${file}`, alt, widths: [720, 1440], width: 1440, height: 900 };
 /** RS360 captures from scripts/capture.mjs (720/1440 desktop, 390/780 phone). */
 const rs = (file: string, alt: string, phone = false): Shot => phone
   ? { base: `/work/rs360/${file}`, alt, widths: [390, 780], width: 780, height: 1688, phone }
@@ -56,6 +62,66 @@ export const stories: Story[] = [
       { label: 'Under the hood', title: 'A small stack, plus tools for the work behind the shop.', body: ['Alongside the storefront I built custom tools for catalogue imports, pricing, quotations and operations, with repeatable workflows for importing, matching and maintaining product data.'] },
     ],
     outcome: { title: 'A live platform, end to end.', body: ['RS360 is live with searchable multi-brand catalogues, account-based pricing, downloadable quotations, checkout and the operations tools behind them. What I’m proudest of is turning a complex offline catalogue business into one cohesive digital experience, connecting product information, pricing, customer journeys and internal operations, while building the visual identity and launch material around it.', 'Traffic, revenue and conversion figures aren’t public yet.'] },
+  },
+  {
+    slug: 'rsgl',
+    title: 'Radheshyam Greenlam',
+    tagline: 'The website and stock system for an authorised Greenlam laminate distributor in Karnataka: every shade by code, a room visualizer, and an admin that turns the daily Tally export into live stock.',
+    intro: 'Radheshyam Greenlam has distributed Greenlam laminates from Bengaluru since 2018, through six depots across Karnataka. Its old site came from a site builder, had no code to keep, and showed none of the stock. I designed and built the replacement in November 2026: a catalogue of every shade, a room visualizer, the brochures as e-catalogues, and a private admin for stock, quotations and enquiries.',
+    meta: [
+      { label: 'Role', value: 'Product design and full-stack development' },
+      { label: 'Year', value: '2026' },
+      { label: 'Stack', value: 'Next.js 16, React 19, Tailwind CSS 4, Supabase, Vercel' },
+      { label: 'Status', value: 'Live' },
+    ],
+    link: { label: 'Visit rsgl.in', href: 'https://rsgl.in/' },
+    cover: rg('home', 'The rsgl.in homepage: “Greenlam surfaces, in stock near you.” over a bedroom with walnut panelling.'),
+    motion: { base: '/work/rsgl/motion', caption: 'Browsing the rsgl.in homepage: the hero, the three collections, featured shades and the visualizer.' },
+    sections: [
+      { label: 'Problem', title: 'A catalogue that only existed in PDFs', body: ['The previous site was made in a site builder, so there was no code to carry over. It repeated one testimonial five times, listed a phone number a digit short and made a certification claim nobody had checked.', 'The shades lived in three PDFs: the Greenlam 1 mm brochure (87 pages), the GreenTouch 0.8 mm brochure (35 wide spreads, 41 MB) and a clearance list. Stock lived in Tally, where only staff could see it.'] },
+      { label: 'Scope', title: 'A showcase with live stock, not an ERP', body: ['Billing and accounts stay in Tally and the company ERP. The site shows what is in stock and turns interest into a quote request, so there is no cart and no checkout.'], table: { columns: ['Part', 'What it does'], rows: [
+        ['Laminates', 'Every shade by code, with search and filters across 1 mm, 0.8 mm and clearance'],
+        ['Shade pages', 'Specs, stock status, similar shades, a swatch download, enquiry and WhatsApp'],
+        ['Visualizer', 'One shade painted onto four rooms, shared as a link or saved as a sample sheet'],
+        ['E-catalogue', 'The three brochures, to view in the browser or download'],
+        ['Stock', 'A daily Excel upload matched by Tally name, with a review step, rollback and an audit trail'],
+        ['Quotations', 'GST quotes from the live catalogue, as a PDF and a read-only share link'],
+        ['Enquiries and staff', 'Website enquiries in one list, and staff logins with Sales, Manager and Owner roles'],
+      ] } },
+      { label: 'Landing', title: 'The material first', body: ['The homepage opens on a room, not a banner: real photography of the laminate in use, with two actions, explore the laminates or try the visualizer. Below it are three ways in, one for each collection.'], shots: [rg('collections', 'The “Three ways in” section: Greenlam 1 mm, GreenTouch 0.8 mm and Clearance, each over a room photograph.')] },
+      { label: 'Catalogue', title: 'From brochure pages to 1,046 shades', body: ['The brochure labels are outlined vector art rather than text, so each code and name was read with OCR from a crop under its swatch, checked against the QR code printed beside it, then reviewed by hand. A shade is identified by its code and finish together, because the same code is made in several finishes.', 'The listing shows every shade with its code first, the way the trade asks for it, and filters by collection, finish and family.'], table: { columns: ['Source', 'What it gave'], rows: [
+        ['Greenlam 1 mm brochure', 'Woods, solids and stones for kitchens and wardrobes'],
+        ['GreenTouch 0.8 mm brochure', 'Piano Gloss, Fluted, Paragon and more for furniture and panelling'],
+        ['Clearance list', 'Discontinued shades, matched to high-resolution brochure images where the code exists, plus 127 restored scans'],
+        ['Result', '1,046 shades in 57 finishes, with images served from Supabase Storage'],
+      ] }, shots: [rg('laminates', 'The laminates listing: “Every shade, by code.” with search, filters and a grid of swatches labelled by code and name.')] },
+      { label: 'Shade pages', title: 'Everything for one decision', body: ['Code, finish, thickness, sheet size and stock status sit beside the swatch at full size. From there a visitor can add the shade to an enquiry list, ask on WhatsApp or open it in the visualizer, with similar shades underneath.'], shots: [rg('shade', 'The 1884 PGL Mango Wood shade page: a large swatch beside its specifications and the enquiry actions.')] },
+      { label: 'Visualizer', title: 'One shade, four rooms', body: ['Picking a shade paints it onto a kitchen, a bedroom, a living room and a study at once, using masks over real room photographs on a canvas. The result can be shared as an exact link or saved as a sample sheet to send to a client.'], clip: { base: '/work/rsgl/visualizer-clip', caption: 'Mango Wood, Divine Oak, Datos Walnut, Modern Ash Dark and Avino Blonde, each painted onto all four rooms as it is picked.', ratio: 2560 / 1456 } },
+      { label: 'E-catalogue', title: 'Shade folders, without the weight', body: ['The brochures are compressed for the web and open page by page in the browser, so a contractor can browse on site without downloading a 41 MB file first.'], shots: [rg('catalogues', 'The e-catalogue page: Greenlam 1 mm, GreenTouch 0.8 mm and Clearance, each with View and Download.')] },
+      { label: 'Admin', title: 'Stock from a sheet staff already make', body: ['Each day staff export stock from Tally and upload the sheet. Rows are matched to shades by their Tally name and shown for review before anything changes; every change is logged and an upload can be rolled back. Manual edits need a reason.', 'Quotations are built from the live catalogue with GST, export as a PDF and can be shared as a read-only link. The admin is private, so it is described here rather than shown.'], table: { columns: ['Role', 'Can'], rows: [
+        ['Sales', 'See stock, make quotations, read enquiries'],
+        ['Manager', 'Also edit stock, shades, prices, e-catalogues, depots, collections and settings'],
+        ['Owner', 'Also create and remove staff logins'],
+      ] } },
+      { label: 'Network', title: 'Six depots, one team', body: ['The about page maps the network from the Peenya head office out to Kalkere, Mylsandra, Hubli, Mysore and Mangalore, and sets the distributor’s facts beside Greenlam’s own, each with its source.'], shots: [rg('depots', 'The “Six depots, one team” map: Peenya at the centre, linked to Kalkere, Mylsandra, Hubli, Mysore and Mangalore.'), rg('standard', '“Two names, one standard”: Radheshyam’s founding year, depots, designs in stock and delivery time beside Greenlam’s facts.')] },
+      { label: 'Design', title: 'Quiet, warm and material-first', body: ['Warm paper neutrals instead of grey, a display serif chosen because its hairlines stay visible, gold kept to thin rules and icons, and one standout moment per page. The photography carries the colour.'], table: { columns: ['Token', 'Use'], rows: [
+        ['Paper #F5F1EA', 'Page background'],
+        ['Bone #ECE6DC', 'Raised surfaces'],
+        ['Ink #161512', 'Text'],
+        ['Stone #6E6A62', 'Muted text'],
+        ['Night #12110F', 'Hero, visualizer and footer'],
+        ['Libre Bodoni and Jost', 'Display and body type'],
+      ] } },
+      { label: 'Mobile', title: 'Built for the phone first', body: ['Filters open in a bottom sheet, shade pages keep Enquire in a bar within thumb reach, and the visualizer’s rooms swipe sideways. It can be added to the home screen like an app.'], shots: [rg('mobile-home', 'rsgl.in on a phone: the homepage hero.', true), rg('mobile-laminates', 'rsgl.in on a phone: the laminates listing with search.', true), rg('mobile-shade', 'rsgl.in on a phone: the Mango Wood shade page with the Enquire bar.', true), rg('mobile-visualizer', 'rsgl.in on a phone: the visualizer with a room and the chosen shade.', true)] },
+      { label: 'Under the hood', title: 'Fast pages, one source of truth', body: ['The public pages are prerendered and cached by tag. Saving in the admin refreshes only what changed, so a stock upload shows on the site without a rebuild.'], table: { columns: ['Layer', 'Choice'], rows: [
+        ['Framework', 'Next.js 16 (App Router), every page prerendered'],
+        ['Data', 'Supabase Postgres, with row level security on every table'],
+        ['Files', 'Supabase Storage for shade images, catalogue pages and PDFs'],
+        ['Quotations', '@react-pdf/renderer for real-text PDFs'],
+        ['Hosting', 'Vercel, with rsgl.in on GoDaddy DNS and the company email records left untouched'],
+      ] } },
+    ],
+    outcome: { title: 'Live in three days.', body: ['The first commit was on 26 November 2026 and rsgl.in moved to the new site on 28 November. The catalogue, visualizer and e-catalogues are public; stock, quotations and enquiries run from the admin.', 'Staff keep the website’s stock current with the same daily Tally export they already make, so the site and the depots agree without anyone retyping numbers.'] },
   },
   {
     slug: 'neurotwin',

@@ -91,6 +91,7 @@ export default function WorkStory() {
               <h2 id={id} className="story-title" data-reveal="type">{section.title}</h2>
               {section.body.map(paragraph => <p key={paragraph.slice(0, 24)} className="prose">{paragraph}</p>)}
               {section.list && <ul className="scope-list">{section.list.map(item => <li key={item}>{item}</li>)}</ul>}
+              {section.table && <div className="story-table-wrap"><table className="story-table"><thead><tr>{section.table.columns.map(column => <th key={column} scope="col">{column}</th>)}</tr></thead><tbody>{section.table.rows.map(([name, value]) => <tr key={name}><th scope="row">{name}</th><td>{value}</td></tr>)}</tbody></table></div>}
               {section.clip && <SideClip clip={section.clip} />}
             </div>
           </div>

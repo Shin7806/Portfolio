@@ -31,6 +31,14 @@
 .folio .story-shots.is-phones { grid-template-columns: repeat(2, minmax(0, 300px)); justify-content: center; gap: 24px; }
 .folio .scope-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 28px; margin-top: 22px; }
 .folio .scope-list li { padding-block: 10px; border-top: 1px solid var(--hair); font-size: 14px; color: var(--body); }
+/* A two-column fact table in a story section: hairline rows, the left column as a quiet label. */
+.folio .story-table-wrap { margin-top: 24px; overflow-x: auto; }
+.folio .story-table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.55; }
+.folio .story-table th, .folio .story-table td { padding: 11px 0; border-top: 1px solid var(--hair); text-align: left; vertical-align: top; }
+.folio .story-table thead th { padding-top: 0; border-top: 0; font: 400 12px/1.4 var(--mono); letter-spacing: .04em; color: var(--muted); }
+.folio .story-table tbody th { width: 34%; padding-right: 20px; font-weight: 500; color: var(--ink); }
+.folio .story-table td { color: var(--body); }
+.folio .story-table tbody tr:last-child > * { border-bottom: 1px solid var(--hair); }
 
 /* Next project: one big quiet link. */
 .folio .story-next { display: grid; gap: 18px; }

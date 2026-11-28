@@ -23,7 +23,7 @@ const neuro = find('NeuroTwin');
 const skill = find('SkillBridge');
 const logo = find('LogoFolio');
 
-/** RS360 first, then the three original projects in their original order. */
+/** Newest products first (RS360, Radheshyam Greenlam), then the three original projects in their original order. */
 export const projects: Project[] = [
   {
     id: 'rs360',
@@ -35,6 +35,17 @@ export const projects: Project[] = [
     href: 'https://rs360.in/',
     hrefLabel: 'Visit website',
     preview: { base: '/projects/rs360-thumb', alt: 'RS360 logo with the line “Materials for every space.”' },
+  },
+  {
+    id: 'rsgl',
+    title: 'Radheshyam Greenlam',
+    role: 'Product design and full-stack development',
+    year: '2026',
+    summary: 'The website and stock system for an authorised Greenlam distributor: every shade by code, a room visualizer and a Tally-fed admin.',
+    details: '/work/rsgl',
+    href: 'https://rsgl.in/',
+    hrefLabel: 'Visit website',
+    preview: { base: '/projects/rsgl-thumb', alt: 'Radheshyam Greenlam: the RS peacock mark beside the Radheshyam wordmark.' },
   },
   {
     id: 'neurotwin',

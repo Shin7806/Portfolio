@@ -39,7 +39,8 @@ export default function Work() {
       <SectionTitle id="work-heading" title="Selected work" note="Products, case studies and visual work: a selection of what I’ve designed and built.">
         <Button variant="outline" size="sm" nativeButton={false} render={<Link to="/work" />} className="section-link">All work<Arrow /></Button>
       </SectionTitle>
-      <ul className="project-grid">{projects.map(project => <ProjectCard key={project.id} project={project} />)}</ul>
+      {/* The home grid is two wide, so it shows the four newest; /work lists everything. */}
+      <ul className="project-grid">{projects.slice(0, 4).map(project => <ProjectCard key={project.id} project={project} />)}</ul>
     </div>
   </section>;
 }

@@ -75,9 +75,9 @@ test('the home page renders every project, work, tool and destination with sound
   assert.equal((markup.match(/class="ribbon-group ribbon-copy" aria-hidden="true"/g) ?? []).length, 4);
   for (const id of ['start', 'work', 'archive', 'approach', 'lab', 'contact', 'main']) assert.ok(ids.includes(id), id);
   for (const href of hrefs.filter(value => value.startsWith('#'))) assert.ok(ids.includes(href.slice(1)), href);
-  assert.deepEqual(projectsData.projects.map(project => project.title), ['RS360', 'NeuroTwin', 'SkillBridge', 'LogoFolio']);
+  assert.deepEqual(projectsData.projects.map(project => project.title), ['RS360', 'Radheshyam Greenlam', 'NeuroTwin', 'SkillBridge', 'LogoFolio']);
   for (const project of data.projects) assert.ok(projectsData.projects.some(item => item.title === project.title && item.summary === project.description && item.href === project.href), project.title);
-  for (const project of projectsData.projects) {
+  for (const project of projectsData.projects.slice(0, 4)) { // the home grid shows the four newest
     assert.ok(text.includes(escaped(project.title)), project.title);
     assert.ok(hrefs.includes(escaped(project.href)), project.href);
     assert.ok(markup.includes(`alt="${escaped(project.preview.alt)}"`), `${project.title} preview alt`);
@@ -91,7 +91,7 @@ test('the home page renders every project, work, tool and destination with sound
   for (const tool of ['Figma','Photoshop','Illustrator','HTML','CSS','JavaScript','React','TypeScript','Tailwind','VS Code','Git','Notion','ChatGPT','Claude','Gemini','Antigravity','Codex']) assert.ok(text.includes(tool), tool);
   for (const social of data.socials) assert.ok(hrefs.includes(escaped(social.href)), social.label);
   assert.ok(hrefs.includes('/resume') && hrefs.includes('/work'));
-  for (const project of projectsData.projects) assert.ok(hrefs.includes(project.details), project.details);
+  for (const project of projectsData.projects.slice(0, 4)) assert.ok(hrefs.includes(project.details), project.details);
   assert.ok(!hrefs.includes('/about'), 'about page removed');
   assert.ok(hrefs.includes('mailto:dhruvp0629@gmail.com'));
   assert.match(markup, /aria-label="Switch to dark mode"/);
@@ -110,7 +110,7 @@ test('every work story renders from data with real, described images and no cont
   const WorkStory = require('../src/pages/WorkStory.tsx').default;
   const { stories } = require('../src/data/work.ts');
   const { Routes, Route } = require('react-router');
-  assert.deepEqual(stories.map(story => story.slug), ['rs360', 'neurotwin', 'skillbridge', 'logofolio']);
+  assert.deepEqual(stories.map(story => story.slug), ['rs360', 'rsgl', 'neurotwin', 'skillbridge', 'logofolio']);
   for (const story of stories) {
     const markup = renderToStaticMarkup(createElement(MemoryRouter, { initialEntries: [`/work/${story.slug}`] }, createElement(Routes, null, createElement(Route, { path: '/work/:slug', element: createElement(WorkStory) }))));
     const text = markup.replace(/<[^>]*>/g, '');
