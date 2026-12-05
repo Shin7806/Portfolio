@@ -23,7 +23,7 @@ const neuro = find('NeuroTwin');
 const skill = find('SkillBridge');
 const logo = find('LogoFolio');
 
-/** Newest products first (RS360, Radheshyam Greenlam), then the three original projects in their original order. */
+/** Newest products first (RS360, Radheshyam Greenlam, LinkNest), then the three original projects in their original order. */
 export const projects: Project[] = [
   {
     id: 'rs360',
@@ -46,6 +46,17 @@ export const projects: Project[] = [
     href: 'https://rsgl.in/',
     hrefLabel: 'Visit website',
     preview: { base: '/projects/rsgl-thumb', alt: 'Radheshyam Greenlam: the RS peacock mark beside the Radheshyam wordmark.' },
+  },
+  {
+    id: 'linknest',
+    title: 'LinkNest',
+    role: 'Product design and front-end development',
+    year: '2026',
+    summary: 'A private, local-first library for video links: mark the second that matters, then search for it. No account, no server.',
+    details: '/work/linknest',
+    href: 'https://the-linknest.vercel.app/',
+    hrefLabel: 'Open app',
+    preview: { base: '/projects/linknest-thumb', alt: 'LinkNest: the bookmark-tag icon beside the LinkNest wordmark.' },
   },
   {
     id: 'neurotwin',

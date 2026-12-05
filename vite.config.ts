@@ -11,7 +11,7 @@ const site = (process.env.SITE_URL ?? '').replace(/\/$/, '');
 /** Every page, with the title and description its useMeta call sets at runtime. */
 const pages: { route: string; title: string; description: string }[] = [
   { route: '/', title: 'Dhruv Poddar — Product Designer', description: 'Dhruv Poddar is a product designer in Bengaluru who designs and builds interfaces end to end: RS360, NeuroTwin, SkillBridge and LogoFolio.' },
-  { route: '/work', title: 'Work — Dhruv Poddar', description: 'Selected work by Dhruv Poddar: RS360, Radheshyam Greenlam, NeuroTwin, SkillBridge and LogoFolio, each with its own story.' },
+  { route: '/work', title: 'Work — Dhruv Poddar', description: 'Selected work by Dhruv Poddar: RS360, Radheshyam Greenlam, LinkNest, NeuroTwin, SkillBridge and LogoFolio, each with its own story.' },
   ...stories.map(story => ({ route: `/work/${story.slug}`, title: `${story.title} — Dhruv Poddar`, description: story.tagline })),
   { route: '/archive', title: 'Archive — Dhruv Poddar', description: 'Posters, identities, banners and interface shots by Dhruv Poddar: every post and every slide.' },
   { route: '/timeline', title: 'Timeline — Dhruv Poddar', description: 'From the first Photoshop experiments in 2019 to RS360 in 2026: projects, milestones, Behance projects and Instagram posts by year.' },

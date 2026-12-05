@@ -31,6 +31,10 @@ const shot = (key: string, alt: string, caption?: string): Shot => {
 const rg = (file: string, alt: string, phone = false): Shot => phone
   ? { base: `/work/rsgl/${file}`, alt, widths: [390, 780], width: 780, height: 1688, phone }
   : { base: `/work/rsgl/${file}`, alt, widths: [720, 1440], width: 1440, height: 900 };
+/** LinkNest captures from scripts/linknest-capture.mjs (720/1440 desktop, 390/780 phone). */
+const ln = (file: string, alt: string, phone = false): Shot => phone
+  ? { base: `/work/linknest/${file}`, alt, widths: [390, 780], width: 780, height: 1688, phone }
+  : { base: `/work/linknest/${file}`, alt, widths: [720, 1440], width: 1440, height: 900 };
 /** RS360 captures from scripts/capture.mjs (720/1440 desktop, 390/780 phone). */
 const rs = (file: string, alt: string, phone = false): Shot => phone
   ? { base: `/work/rs360/${file}`, alt, widths: [390, 780], width: 780, height: 1688, phone }
@@ -122,6 +126,60 @@ export const stories: Story[] = [
       ] } },
     ],
     outcome: { title: 'Live in three days.', body: ['The first commit was on 26 November 2026 and rsgl.in moved to the new site on 28 November. The catalogue, visualizer and e-catalogues are public; stock, quotations and enquiries run from the admin.', 'Staff keep the website’s stock current with the same daily Tally export they already make, so the site and the depots agree without anyone retyping numbers.'] },
+  },
+  {
+    slug: 'linknest',
+    title: 'LinkNest',
+    tagline: 'A private library for video links and the moments in them worth returning to: save from anywhere, mark the second that matters, search what you wrote. It runs in the browser, with no account and no server.',
+    intro: 'A bookmark keeps the video but not the reason you saved it. I wanted the useful part of a video to be as easy to get back to as the link. LinkNest saves links from YouTube, Vimeo, Instagram, TikTok, X, Google Drive and plain video files, lets you mark a moment while it plays and give it a name, and finds that moment again from one search box. I designed and built it, and released it on 2 December 2026.',
+    meta: [
+      { label: 'Role', value: 'Product design and front-end development' },
+      { label: 'Year', value: '2026' },
+      { label: 'Stack', value: 'React 19, TypeScript, Vite 8, IndexedDB, Base UI, Vercel' },
+      { label: 'Status', value: 'Live, open source (MIT)' },
+    ],
+    link: { label: 'Open LinkNest', href: 'https://the-linknest.vercel.app/' },
+    cover: ln('landing', 'The LinkNest landing page: “Save a video link. Come back to the exact second.” above a picture of the library.'),
+    motion: { base: '/work/linknest/motion', caption: 'Browsing the LinkNest landing page: the promise, what plays where, marking, search, saving and the closing save box.' },
+    sections: [
+      { label: 'Problem', title: 'The link survives, the reason doesn’t', body: ['Video links end up spread across browser bookmarks, Watch Later lists and chats with yourself. Finding one again means remembering where you put it, and then scrubbing through it for the part you meant.', 'Tools that fix this usually want an account and keep your list on their server. For a personal collection of references, that felt like the wrong trade.'] },
+      { label: 'Decisions', title: 'Four rules before any screen', body: ['Every feature had to fit these. They are why there is no sign-up page and no backend.'], table: { columns: ['Rule', 'What it meant'], rows: [
+        ['No account, no server', 'The library lives in the browser’s IndexedDB. There is nothing to sign up for and nothing of yours on a server.'],
+        ['Play from the source', 'Videos play through each provider’s official player or open the original. Nothing is downloaded or rehosted.'],
+        ['Mark the second, not just the video', 'Moments are stored apart from where you stopped and from the start time in a pasted link, so none overwrites another.'],
+        ['Easy to leave', 'A full backup, a merge, or bookmarks any browser can read, from Settings at any time.'],
+      ] } },
+      { label: 'Landing', title: 'Say what it does in one line', body: ['The page leads with the promise and a real picture of the library, then shows each idea with the app doing it. It ends on a link box: paste a video there and it opens straight in the save dialog.'], shots: [ln('landing-own', 'The end of the landing page: “Your list stays with you”, “Leave whenever you like” and “Free, with the code open”, above a box to paste a video link.')] },
+      { label: 'Library', title: 'Pick up where you left off', body: ['Home opens on what you were part-way through, with the time left on each, then your folders and every video as covers. Tags, nested folders, favorites and saved filters sit in the sidebar, and the grid can switch to a list.'], shots: [ln('library', 'The LinkNest library: “Continue watching” with Sintel and Spring, two folders, and a grid of film covers with durations, folders and tags.')] },
+      { label: 'Saving', title: 'Paste anywhere', body: ['Paste a link anywhere on the page, drop it on a folder, use the bookmark button from another site, or share to it from an Android phone once installed. YouTube, Vimeo and TikTok fill in the title and cover; a start time in the link is kept.'], clip: { base: '/work/linknest/save-clip', caption: 'Pasting a link, adding a tag and saving it.', ratio: 16 / 9 }, table: { columns: ['Source', 'In LinkNest'], rows: [
+        ['YouTube', 'Plays inside, remembers progress, mark moments while it plays'],
+        ['Video files and HLS streams', 'Plays inside where the browser and server allow, with progress and moments'],
+        ['Vimeo', 'Plays inside; type a time to add a moment'],
+        ['Google Drive', 'Plays inside with access to the file'],
+        ['Instagram, TikTok, X', 'Public posts, through the provider’s own embed'],
+        ['Dailymotion, Facebook, any page', 'Saved as a bookmark that opens the original'],
+      ] } },
+      { label: 'Moments', title: 'The part worth coming back to', body: ['Press “Mark this moment” while a video plays and type what happens there. Moments line up beside the player with the note and tags, and one click jumps the video to that second.'], clip: { base: '/work/linknest/mark-clip', caption: 'Marking a moment, naming it and jumping to another.', ratio: 16 / 9 }, shots: [ln('player', 'The Sintel trailer paused at 0:24, with three moments, a note and tags in the panel beside it.')] },
+      { label: 'Search', title: 'Find it by what you wrote', body: ['One search covers titles, makers, notes, tags and moments. Type “dusk” and the Sintel trailer comes up at 0:24, where that moment was written, and opens there.'], clip: { base: '/work/linknest/search-clip', caption: 'Searching for “dusk” and opening the video at that moment.', ratio: 16 / 9 }, shots: [ln('search', 'The search box with “dusk” typed, showing Sintel trailer at “0:24 · Dusk over the rooftops”.')] },
+      { label: 'Your data', title: 'Local first, and honest about it', body: ['Keeping everything in the browser has a cost: another browser or device starts empty, and clearing site data deletes the library. The app says so plainly, shows when you last backed up, and can ask the browser to protect its storage.', 'Every import goes through one validation step and keeps the previous library aside, so any restore or merge can be undone. Backing up to your own Google Drive is optional and only happens when you press it.'], shots: [ln('backup', 'Settings, Backup & import: “No backup yet” with Download backup, Google Drive backup, export as bookmarks, import and browser storage.')], table: { columns: ['Detail', 'How it works'], rows: [
+        ['Where it lives', 'IndexedDB in this browser, for this web address only'],
+        ['Offline', 'The app and your library open without a connection; videos need one'],
+        ['Backups', 'Download, merge or restore, with a way back after any import'],
+        ['Import', 'Browser bookmarks, CSV, a list of links or a LinkNest backup'],
+        ['Google Drive', 'Optional manual backup to a private app folder; no refresh token is stored'],
+        ['Limits', '10,000 videos, 1,000 folders and 28 MB of library data'],
+      ] } },
+      { label: 'Details', title: 'Made to be lived in', body: ['Light and dark themes, accent colours, spacing and text size, keyboard shortcuts, a queue that can play the next video by itself, history, bulk actions and a trash that keeps removed videos for 30 days. Reduced motion is respected throughout.'], shots: [ln('appearance', 'Settings, Appearance: Dark, Light and System themes, accent colours, spacing, text size and motion switches.')] },
+      { label: 'Mobile', title: 'Installable, and fine one-handed', body: ['On a phone the sidebar folds into a menu, search and Add stay at the top, and the player stacks the moments under the video. Installed from the browser, it can receive links from the share sheet and opens offline.'], shots: [ln('mobile-landing', 'LinkNest on a phone: the landing page.', true), ln('mobile-library', 'LinkNest on a phone: Continue watching, folders and videos.', true), ln('mobile-search', 'LinkNest on a phone: searching “dusk” finds the Sintel trailer at 0:24.', true), ln('mobile-player', 'LinkNest on a phone: the Sintel trailer with its moments underneath.', true)] },
+      { label: 'Under the hood', title: 'Small, tested, no backend', body: ['A static site: the main page loads first and the player, settings, dialogs, search and HLS support load when needed. A content security policy only lets YouTube, Google sign-in and X run scripts.'], table: { columns: ['Layer', 'Choice'], rows: [
+        ['Interface', 'React 19 and TypeScript, built with Vite 8; Base UI, cmdk and Sonner for dialogs, search and toasts'],
+        ['Storage', 'One IndexedDB record, changed in single transactions so edits from other tabs are kept'],
+        ['Offline', 'A service worker that caches only the app’s own files, never library data or video'],
+        ['Tests', '152 unit and component tests, plus the built site checked in real Chrome, all in GitHub Actions'],
+        ['Hosting', 'Vercel, deployed from main on every push; the build also runs under a sub-path'],
+      ] } },
+    ],
+    outcome: { title: 'Released as 1.0.', body: ['LinkNest 1.0 went live on 2 December 2026, free and MIT licensed. Anyone can open it and look around a sample library of Blender’s open films before saving anything of their own.', 'Building it without a server meant designing for the hard parts in the open: backups people actually make, imports that can be undone, and copy that says exactly where the data is.'] },
   },
   {
     slug: 'neurotwin',
