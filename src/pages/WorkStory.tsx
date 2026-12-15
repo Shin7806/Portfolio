@@ -15,6 +15,7 @@ function Figure({ shot, priority = false, sizes }: { shot: Shot; priority?: bool
       <source type="image/avif" srcSet={`${shot.base}-${small}.avif ${small}w, ${shot.base}-${large}.avif ${large}w`} sizes={sizes} />
       <img src={`${shot.base}-${large}.webp`} srcSet={`${shot.base}-${small}.webp ${small}w, ${shot.base}-${large}.webp ${large}w`} sizes={sizes} width={shot.width} height={shot.height} alt={shot.alt} loading={priority ? 'eager' : 'lazy'} fetchPriority={priority ? 'high' : 'auto'} decoding="async" />
     </picture>
+    {shot.caption && <figcaption className="figure-caption">{shot.caption}</figcaption>}
   </figure>;
 }
 
@@ -42,7 +43,7 @@ function MotionClip({ base, caption, ratio = 16 / 10, priority = false, corner =
 /** A demo clip kept small and set beside its caption, so it reads as an example rather than a hero. */
 function SideClip({ clip }: { clip: Clip }) {
   return <div className="side-clip">
-    <MotionClip base={clip.base} caption={clip.caption} ratio={clip.ratio} corner="top" />
+    <MotionClip base={clip.base} caption={clip.caption} ratio={clip.ratio} corner={clip.corner ?? 'top'} />
     <p className="side-clip-caption">{clip.caption}</p>
   </div>;
 }
@@ -76,14 +77,18 @@ export default function WorkStory() {
       <section className="section-space" aria-labelledby="overview-heading">
         <div className="wrap story-row">
           <h2 id="overview-heading" className="story-label">Overview</h2>
-          <p className="story-intro">{story.intro}</p>
+          <div>
+            <p className="story-intro">{story.intro}</p>
+            {story.stats && <dl className="story-stats">{story.stats.map(stat => <div key={stat.label}><dt>{stat.label}</dt><dd>{stat.value}</dd></div>)}</dl>}
+          </div>
         </div>
       </section>
 
       {story.sections.map((section, index) => {
         const id = `section-${index}`;
         const phones = section.shots?.every(shot => shot.phone);
-        const pair = (section.shots?.length ?? 0) > 1 && !phones;
+        const trio = section.shots?.length === 3 && !phones;
+        const pair = (section.shots?.length ?? 0) > 1 && !phones && !trio;
         return <section key={section.label} className="section-space" aria-labelledby={id}>
           <div className="wrap story-row">
             <p className="story-label">{section.label}</p>
@@ -91,12 +96,12 @@ export default function WorkStory() {
               <h2 id={id} className="story-title" data-reveal="type">{section.title}</h2>
               {section.body.map(paragraph => <p key={paragraph.slice(0, 24)} className="prose">{paragraph}</p>)}
               {section.list && <ul className="scope-list">{section.list.map(item => <li key={item}>{item}</li>)}</ul>}
-              {section.table && <div className="story-table-wrap"><table className="story-table"><thead><tr>{section.table.columns.map(column => <th key={column} scope="col">{column}</th>)}</tr></thead><tbody>{section.table.rows.map(([name, value]) => <tr key={name}><th scope="row">{name}</th><td>{value}</td></tr>)}</tbody></table></div>}
               {section.clip && <SideClip clip={section.clip} />}
+              {section.table && <div className="story-table-wrap"><table className="story-table"><thead><tr>{section.table.columns.map(column => <th key={column} scope="col">{column}</th>)}</tr></thead><tbody>{section.table.rows.map(([name, value]) => <tr key={name}><th scope="row">{name}</th><td>{value}</td></tr>)}</tbody></table></div>}
             </div>
           </div>
-          {section.shots && <div className={`wrap story-shots${pair ? ' is-pair' : ''}${phones ? ' is-phones' : ''}`}>
-            {section.shots.map(shot => <Figure key={shot.base} shot={shot} sizes={phones ? '(min-width: 800px) 320px, 45vw' : pair ? '(min-width: 1000px) 590px, 92vw' : '(min-width: 1300px) 1200px, 92vw'} />)}
+          {section.shots && <div className={`wrap story-shots${pair ? ' is-pair' : ''}${trio ? ' is-trio' : ''}${phones ? ' is-phones' : ''}`}>
+            {section.shots.map(shot => <Figure key={shot.base} shot={shot} sizes={phones ? '(min-width: 800px) 320px, 45vw' : trio ? '(min-width: 800px) 390px, 92vw' : pair ? '(min-width: 1000px) 590px, 92vw' : '(min-width: 1300px) 1200px, 92vw'} />)}
           </div>}
         </section>;
       })}

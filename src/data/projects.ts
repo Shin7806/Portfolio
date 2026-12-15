@@ -41,7 +41,7 @@ export const projects: Project[] = [
     title: 'Radheshyam Greenlam',
     role: 'Product design and full-stack development',
     year: '2026',
-    summary: 'The website and stock system for an authorised Greenlam distributor: every shade by code, a room visualizer and a Tally-fed admin.',
+    summary: 'The website and stock system for an authorised Greenlam distributor: every shade by code, and a 2D and 360° room visualizer.',
     details: '/work/rsgl',
     href: 'https://rsgl.in/',
     hrefLabel: 'Visit website',

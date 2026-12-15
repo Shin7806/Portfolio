@@ -28,6 +28,13 @@
 .folio .story-row .prose + .prose, .folio .story-row .prose + p { margin-top: 14px; }
 .folio .story-shots { display: grid; gap: 14px; margin-top: clamp(28px, 4vw, 44px); }
 .folio .story-shots.is-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+.folio .story-shots.is-trio { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; }
+.folio .figure-caption { padding: 10px 14px 11px; border-top: 1px solid var(--hair); font-size: 13px; color: var(--muted); }
+/* Key numbers under the overview: value first, label beneath. */
+.folio .story-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin-top: 36px; padding-top: 22px; border-top: 1px solid var(--hair); }
+.folio .story-stats > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 6px; }
+.folio .story-stats dd { margin: 0; font: 400 clamp(28px, 3vw, 40px)/1 var(--serif); letter-spacing: -.03em; color: var(--ink); }
+.folio .story-stats dt { font-size: 13px; line-height: 1.45; color: var(--muted); max-width: 20ch; }
 .folio .story-shots.is-phones { grid-template-columns: repeat(2, minmax(0, 300px)); justify-content: center; gap: 24px; }
 .folio .scope-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 28px; margin-top: 22px; }
 .folio .scope-list li { padding-block: 10px; border-top: 1px solid var(--hair); font-size: 14px; color: var(--body); }
@@ -54,6 +61,9 @@
   .folio .story-row { grid-template-columns: 1fr; gap: 10px; }
   .folio .story-label { padding-top: 0; }
   .folio .story-shots.is-pair { grid-template-columns: 1fr; }
+  .folio .story-shots.is-trio { gap: 8px; }
+  .folio .is-trio .figure-caption { padding: 7px 8px 8px; font-size: 12px; }
+  .folio .story-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .folio .scope-list { grid-template-columns: 1fr; }
   .folio .story-meta > div { border-left: 0; border-top: 1px solid var(--hair); }
   .folio .story-meta > div:first-child { border-top: 0; }
