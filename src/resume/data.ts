@@ -13,7 +13,7 @@ export const person = {
   email: { label: profile.email, href: `mailto:${profile.email}` },
   /** The same line the website's hero shows. */
   availability: profile.availability,
-  summary: 'I design and build digital products end to end, from first research and design systems to polished interfaces and the code that ships them. I currently lead design and development of RS360 at RadheShyam Laminates, with brand and visual work going back to 2019.',
+  summary: 'Product designer who ships what I design: from research and design systems to production code, plus the stock, pricing and quotation tools a business runs on, with AI automation built in. Brand work since 2019.',
 };
 
 export type Contact = { kind: 'web' | 'linkedin' | 'github' | 'behance' | 'instagram'; label: string; href: string };
@@ -33,11 +33,11 @@ export const experience: Role[] = [
     org: 'RadheShyam Laminates',
     place: 'Bengaluru',
     dates: 'Aug 2026 – Present',
-    summary: 'Lead design and development of RS360, the company’s catalogue and commerce platform, and the brand work around it.',
+    summary: 'Design and build the company’s platforms and the tools its team runs on.',
     points: [
-      'Designed and built RS360 end to end: multi-brand catalogue, account pricing, PDF quotations, checkout and payments.',
-      'Built internal tools for catalogue imports, pricing and order operations.',
-      'Produce product imagery, promotional videos, social posts and Excel reports.',
+      'Shipped RS360 and rsgl.in, from research and UX to production code.',
+      'Built staff tools: stock and price managers, GST quotation builder, logistics matcher, and a map for site-visit notes.',
+      'AI automation for catalogue imports, data matching, reports and content.',
     ],
   },
   {
@@ -49,12 +49,24 @@ export const experience: Role[] = [
   },
 ];
 
-export type Project = { name: string; kind: string; year: string; line: string; page: string; link: { label: string; href: string } };
+export type Project = { name: string; kind: string; year: string; line: string; points: string[]; page: string; link: { label: string; href: string } };
+/** The three headline projects, each with what was built; the rest are listed by name below them. */
 export const projects: Project[] = [
-  { name: 'RS360', kind: 'Commerce platform', year: '2026', line: 'A live catalogue and commerce platform for a laminates and hardware supplier, designed and built end to end.', page: '/work/rs360', link: { label: 'rs360.in', href: 'https://rs360.in/' } },
-  { name: 'NeuroTwin', kind: 'Product design case study', year: '2026', line: 'An AI productivity companion: strategy, UX, UI and a design system, from concept to high-fidelity prototype.', page: '/work/neurotwin', link: { label: 'Behance', href: 'https://www.behance.net/gallery/251900711/NeuroTwin-Product-Design-Case-Study' } },
-  { name: 'SkillBridge', kind: 'Web app', year: '2026', line: 'A peer-to-peer skill exchange platform, designed and developed full stack.', page: '/work/skillbridge', link: { label: 'Live app', href: 'https://skill-bridge-shin7806s-projects.vercel.app/' } },
-  { name: 'LogoFolio', kind: 'Identity collection', year: '2025', line: 'Identity systems exploring mark-making, type pairing and visual communication.', page: '/work/logofolio', link: { label: 'Behance', href: 'https://www.behance.net/gallery/240883105/LogoFolio-2025-Collection-I' } },
+  { name: 'Radheshyam Greenlam', kind: 'Website & stock system · Next.js, three.js, Supabase', year: '2026', line: 'rsgl.in: 1,046 Greenlam shades by code, live 3 days after the first commit.', points: [
+    'Room visualizer: 11 rooms, 3 in 360° 3D (Blender, baked light), shareable.',
+    'Admin: daily Tally upload sets stock for 6 warehouses; rollback, GST quotes.',
+  ], page: '/work/rsgl', link: { label: 'rsgl.in', href: 'https://rsgl.in/' } },
+  { name: 'RS360', kind: 'Commerce platform · React, TypeScript, Supabase', year: '2026', line: 'rs360.in: one catalogue for 7,000+ laminates and 22+ hardware brands.', points: [
+    'Filters, variants, checkout, dealer pricing, and PDF quotes from any list.',
+  ], page: '/work/rs360', link: { label: 'rs360.in', href: 'https://rs360.in/' } },
+  { name: 'LinkNest', kind: 'Web app · React, IndexedDB · open source', year: '2026', line: 'Local-first video-link library: mark the exact second, search it later.', points: [], page: '/work/linknest', link: { label: 'Open app', href: 'https://the-linknest.vercel.app/' } },
+];
+
+/** Earlier work, named in one line with links to their pages. */
+export const moreProjects = [
+  { name: 'NeuroTwin', kind: 'UX case study', page: '/work/neurotwin' },
+  { name: 'SkillBridge', kind: 'full-stack app', page: '/work/skillbridge' },
+  { name: 'LogoFolio', kind: 'identities', page: '/work/logofolio' },
 ];
 
 export const certifications = [
@@ -72,9 +84,9 @@ export const certificationsByLength = [...certifications].sort((a, b) => b.name.
 export const skills = [
   { title: 'Product & UX', items: ['Product strategy', 'UX research', 'Information architecture', 'Interaction design', 'Prototyping', 'Design systems', 'Responsive design'] },
   { title: 'Visual & brand', items: ['Brand identity', 'Typography', 'Graphic design', 'Product imagery', 'Social & launch content'] },
-  { title: 'Engineering', items: ['React', 'TypeScript', 'Tailwind CSS', 'Vite', 'Supabase', 'PostgreSQL', 'Git', 'Vercel'] },
-  { title: 'Tools', items: ['Figma', 'Photoshop', 'Illustrator', 'VS Code'] },
-  { title: 'AI workflow', items: ['AI coding agents', 'AI-assisted research', 'AI prototyping', 'AI-assisted UX writing'] },
+  { title: 'Engineering', items: ['React', 'Next.js', 'TypeScript', 'Tailwind CSS', 'three.js', 'Supabase', 'PostgreSQL', 'Git', 'Vercel'] },
+  { title: 'Tools', items: ['Figma', 'Photoshop', 'Illustrator', 'Blender', 'VS Code'] },
+  { title: 'AI & automation', items: ['AI coding agents', 'Business workflow automation', 'Data import & matching', 'AI-assisted research', 'AI prototyping'] },
 ];
 
 export const education = [
