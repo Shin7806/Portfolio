@@ -3,7 +3,7 @@ import { Link } from 'react-router';
 import { ArrowLeft, FileDown } from 'lucide-react';
 import { BrandIcon } from '../components/BrandIcon';
 import ExportDialog, { Mark } from './ExportDialog';
-import { certifications, contacts, education, experience, languages, lineIcons, person, projects, site, skills, type Contact } from './data';
+import { certifications, contacts, education, experience, languages, lineIcons, moreProjects, person, projects, site, skills, type Contact } from './data';
 
 function LineIcon({ paths, size = 14 }: { paths: string[]; size?: number }) {
   return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">{paths.map(d => <path key={d} d={d} />)}</svg>;
@@ -85,8 +85,10 @@ export default function ResumeApp() {
                   <Link className="cv-case" to={project.page} aria-label={`${project.name} case study`}>View case study<span aria-hidden="true">↗</span></Link>
                 </div>
                 <p className="cv-text">{project.line}</p>
+                {project.points.length > 0 && <ul className="cv-points">{project.points.map(point => <li key={point}>{point}</li>)}</ul>}
               </article>)}
             </div>
+            <p className="cv-more">Also: {moreProjects.map((p, i) => <span key={p.name}>{i > 0 && ', '}<Link to={p.page}>{p.name}</Link> ({p.kind})</span>)}.</p>
           </section>
 
           <section aria-labelledby="cv-certs">
