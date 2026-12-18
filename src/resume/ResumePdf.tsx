@@ -1,6 +1,6 @@
 import { Document, Font, Link, Page, Path, StyleSheet, Svg, Text, View } from '@react-pdf/renderer';
 import { brandPaths } from '../data/brand-icons';
-import { certificationsByLength, contacts, education, experience, languages, lineIcons, logoPaths, moreProjects, person, projects, site, skills, type Contact } from './data';
+import { certificationsByLength, contacts, education, experience, languages, lineIcons, logoPaths, person, projects, site, skills, type Contact } from './data';
 
 // The web résumé, set compact for one A4 page: same header, rules, sidebar panel and type.
 const C = { ink: '#121212', body: '#3D3D3D', muted: '#696969', light: '#8F8F8F', line: '#D4D1CC', rule: '#E8E5E0', side: '#F7F5F0', accent: '#C01F3A', accentSoft: '#E6A3AF', mark: '#202024' };
@@ -63,9 +63,6 @@ const s = StyleSheet.create({
   project: { paddingVertical: 9, borderBottomWidth: 0.6, borderBottomColor: C.line },
   projectName: { fontFamily: 'Newsreader', fontWeight: 500, fontSize: 12, color: C.ink, lineHeight: 1.15 },
   projectHead: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end' },
-  kind: { marginTop: 2, fontSize: 6.2, fontWeight: 500, letterSpacing: 0.6, textTransform: 'uppercase', color: C.light },
-  more: { marginTop: 6, fontSize: 7.4, color: C.muted },
-  moreLink: { color: C.accent, textDecoration: 'none' },
   ctaBase: { paddingBottom: 4.9 },
   cta: { flexDirection: 'row', alignItems: 'center', textDecoration: 'none' },
   ctaText: { fontSize: 6.8, fontWeight: 500, color: C.accent, marginRight: 2.5, lineHeight: 1 },
@@ -158,11 +155,8 @@ export function ResumeDocument() {
                 <Text style={s.projectName}>{project.name}</Text>
                 <Link src={`${site.href}${project.page}`} style={[s.cta, s.ctaBase]}><Text style={s.ctaText}>{`${site.label}${project.page}`}</Text><Arrow /></Link>
               </View>
-              <Text style={s.kind}>{project.kind}</Text>
               <Text style={s.text}>{project.line}</Text>
-              {project.points.length > 0 && <View style={s.points}>{project.points.map(point => <View key={point} style={s.point}><Text style={s.dash}>—</Text><Text style={{ flex: 1 }}>{point}</Text></View>)}</View>}
             </View>)}
-            <Text style={s.more}>Also: {moreProjects.map((p, i) => <Text key={p.name}>{i > 0 ? ', ' : ''}<Link src={`${site.href}${p.page}`} style={s.moreLink}>{p.name}</Link> ({p.kind})</Text>)}.</Text>
           </View>
 
           <View style={[s.section, { marginBottom: 0 }]}>

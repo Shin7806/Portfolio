@@ -43,7 +43,7 @@ export const experience: Role[] = [
   {
     title: 'Freelance Designer',
     org: 'Independent',
-    dates: '2019 – 2026',
+    dates: '2019 – Present',
     summary: 'Brand identities, posters, social content and UI concepts for clients and personal projects.',
     points: [],
   },

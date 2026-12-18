@@ -121,9 +121,6 @@
 .cv-kicker { font-size: 10px; font-weight: 600; letter-spacing: .15em; text-transform: uppercase; color: var(--cv-light); }
 .cv-project h3 { margin-top: 0; font: 500 22px/1.15 var(--cv-serif); letter-spacing: -.01em; color: var(--cv-ink); }
 .cv-project .cv-text { margin-top: 8px; }
-.cv-more { margin-top: 16px; font-size: 13px; color: var(--cv-muted, #6b6a64); }
-.cv-more a { color: var(--cv-accent, inherit); text-decoration: underline; text-underline-offset: 3px; }
-.cv-project .cv-points { margin-top: 10px; }
 .cv-project-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-top: 10px; }
 .cv-case { display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; font-size: 12.5px; font-weight: 500; letter-spacing: .02em; color: var(--cv-accent); }
 .cv-case span, .cv-certs a span { display: inline-block; transition: transform 160ms var(--cv-ease); }
