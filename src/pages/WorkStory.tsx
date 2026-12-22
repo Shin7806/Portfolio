@@ -5,7 +5,9 @@ import SiteFrame from '../components/SiteFrame';
 import { ContactShort } from '../components/Contact';
 import { A, Arrow, External, useMeta } from '../components/Primitives';
 import { Button } from '@/components/ui/button';
-import { stories, storyBySlug, type Clip, type Shot } from '../data/work';
+import { seo } from '../data/seo';
+import { useHydrated } from '../hydrated';
+import { stories, storyBySlug, storyMeta, type Clip, type Shot } from '../data/work';
 import '../styles/pages.css';
 
 function Figure({ shot, priority = false, sizes }: { shot: Shot; priority?: boolean; sizes: string }) {
@@ -24,7 +26,9 @@ function Figure({ shot, priority = false, sizes }: { shot: Shot; priority?: bool
 function MotionClip({ base, caption, ratio = 16 / 10, priority = false, corner = 'bottom' }: { base: string; caption: string; ratio?: number; priority?: boolean; corner?: 'top' | 'bottom' }) {
   const video = useRef<HTMLVideoElement>(null);
   const [paused, setPaused] = useState(false);
-  const [reduced] = useState(() => typeof window !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const hydrated = useHydrated();
+  const [prefersReduced] = useState(() => typeof window !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const reduced = hydrated && prefersReduced;
   useEffect(() => {
     const node = video.current;
     if (!node || reduced || !('IntersectionObserver' in window)) return;
@@ -49,7 +53,7 @@ function SideClip({ clip }: { clip: Clip }) {
 }
 
 function NotFound() {
-  useMeta('Project not found', 'This project page does not exist.');
+  useMeta(seo.missing);
   return <SiteFrame closing={<ContactShort />}><section className="wrap page-head"><h1>This project isn’t here.</h1><p className="hero-lead"><Link to="/work" className="underlined">See all work<Arrow /></Link></p></section></SiteFrame>;
 }
 
@@ -57,7 +61,7 @@ function NotFound() {
 export default function WorkStory() {
   const { slug } = useParams();
   const story = storyBySlug(slug);
-  useMeta(story ? story.title : 'Project not found', story ? story.tagline : 'This project page does not exist.');
+  useMeta(story ? storyMeta(story) : seo.missing);
   if (!story) return <NotFound />;
   const next = stories[(stories.indexOf(story) + 1) % stories.length];
   return <SiteFrame closing={<ContactShort />}>

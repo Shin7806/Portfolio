@@ -280,3 +280,15 @@ test('semantic text and control colors meet their contrast targets on every desi
 });
 
 
+
+test('search setup: every story has its own title, date and share image, and page titles are unique', () => {
+  const { stories, storyMeta } = require('../src/data/work.ts');
+  const { seo } = require('../src/data/seo.ts');
+  const metas = [...Object.values(seo), ...stories.map(storyMeta)];
+  assert.equal(new Set(metas.map(meta => meta.title)).size, metas.length, 'unique titles');
+  assert.equal(new Set(metas.map(meta => meta.description)).size, metas.length, 'unique descriptions');
+  for (const story of stories) {
+    assert.match(story.updated, /^\d{4}-\d{2}-\d{2}$/, story.slug);
+    assert.ok(fs.existsSync(new URL(`public/og/${story.slug}.jpg`, root)), `share image for ${story.slug}`);
+  }
+});

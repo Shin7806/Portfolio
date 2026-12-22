@@ -7,6 +7,8 @@ import SlideViewer from '../components/SlideViewer';
 import { useMeta } from '../components/Primitives';
 import { categories, posts, type Post } from '../data/archive-posts';
 import '../styles/pages.css';
+import { seo } from '../data/seo';
+import { useHydrated } from '../hydrated';
 
 const sizes = '(min-width: 1000px) 380px, (min-width: 640px) 45vw, 92vw';
 
@@ -39,9 +41,11 @@ function PostCard({ post, onOpen }: { post: Post; onOpen: (opener: HTMLElement, 
 
 /** All visual work: each post with every slide, filterable by kind. */
 export default function ArchivePage() {
-  useMeta('Archive', 'Posters, identities, banners and interface shots by Dhruv Poddar: every post and every slide.');
+  useMeta(seo.archive);
   const [filter, setFilter] = useState('All');
-  const [view, setView] = useState<'grid' | 'list'>(() => { try { return localStorage.getItem('archive-view') === 'list' ? 'list' : 'grid'; } catch { return 'grid'; } });
+  const hydrated = useHydrated();
+  const [saved, setView] = useState<'grid' | 'list'>(() => { try { return localStorage.getItem('archive-view') === 'list' ? 'list' : 'grid'; } catch { return 'grid'; } });
+  const view = hydrated ? saved : 'grid';
   const choose = (next: 'grid' | 'list') => { setView(next); try { localStorage.setItem('archive-view', next); } catch { /* the choice lasts for this visit */ } };
   const [open, setOpen] = useState<{ post: Post; opener: HTMLElement; start?: number } | null>(null);
   const shown = posts.filter(post => filter === 'All' || post.cat === filter);

@@ -1,5 +1,6 @@
 import { useEffect, useState, type ComponentProps, type ReactNode } from 'react';
 import { dimensions } from '../data/profile';
+import type { PageMeta } from '../data/seo';
 
 export function Arrow() {
   return <span className="direction" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 18 18 6M8 6h10v10" /></svg></span>;
@@ -29,10 +30,12 @@ export function SectionTitle({ id, title, note, children }: { id: string; title:
   return <div className="section-title"><div><h2 id={id} data-reveal="type">{title}</h2></div>{note && <p className="section-aside">{note}</p>}{children}</div>;
 }
 
-const siteName = 'Dhruv Poddar';
-export function useMeta(title: string, description: string) {
+/** Keeps the tab title, description and canonical address right while moving between pages in the app. */
+export function useMeta({ title, description }: PageMeta) {
   useEffect(() => {
-    document.title = title === siteName ? `${siteName} — Product Designer` : `${title} — ${siteName}`;
+    document.title = title;
     document.querySelector('meta[name="description"]')?.setAttribute('content', description);
+    const canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (canonical) canonical.href = new URL(`${location.pathname.replace(/\/$/, '')}/`, canonical.href).href;
   }, [title, description]);
 }

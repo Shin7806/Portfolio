@@ -29,9 +29,6 @@ jobs:
         env:
           SITE_URL: https://dhruvpoddar.is-a.dev
 
-      - name: SPA fallback for GitHub Pages
-        run: cp dist/index.html dist/404.html
-
       - uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}

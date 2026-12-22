@@ -6,6 +6,7 @@ import { Arrow, External, useMeta } from '../components/Primitives';
 import { Button } from '@/components/ui/button';
 import { timeline, type TimelineEntry } from '../data/site';
 import '../styles/pages.css';
+import { seo } from '../data/seo';
 
 const kindLabel = { project: 'Project', milestone: 'Milestone', education: 'Education', behance: 'Behance', instagram: 'Instagram' } as const;
 
@@ -16,7 +17,7 @@ function Title({ entry }: { entry: TimelineEntry }) {
 
 /** Every year, newest first: projects, milestones, Behance projects and Instagram posts. */
 export default function TimelinePage() {
-  useMeta('Timeline', 'From the first Photoshop experiments in 2019 to RS360 in 2026: projects, milestones, Behance projects and Instagram posts by year.');
+  useMeta(seo.timeline);
   return <SiteFrame closing={<ContactShort />}>
     <section className="wrap page-head scene-grid" data-grid aria-labelledby="timeline-heading">
       <h1 id="timeline-heading">Timeline</h1>

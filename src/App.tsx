@@ -1,20 +1,28 @@
-import { Component, Suspense, lazy, useEffect, useRef, type ReactNode } from 'react';
+import { Component, Suspense, useEffect, useRef, type ReactNode } from 'react';
 import { Link, Route, Routes, useLocation } from 'react-router';
 import Portfolio from './Portfolio';
 import { ThemeProvider } from './theme';
 import { useMeta } from './components/Primitives';
-const Resume = lazy(() => import('./resume/ResumeRoute'));
-const WorkIndex = lazy(() => import('./pages/WorkIndex'));
-const WorkStory = lazy(() => import('./pages/WorkStory'));
-const ArchivePage = lazy(() => import('./pages/ArchivePage'));
-const TimelinePage = lazy(() => import('./pages/TimelinePage'));
+import { seo } from './data/seo';
+import { lazyPage } from './lazyPage';
+const Resume = lazyPage(() => import('./resume/ResumeRoute'));
+const WorkIndex = lazyPage(() => import('./pages/WorkIndex'));
+const WorkStory = lazyPage(() => import('./pages/WorkStory'));
+const ArchivePage = lazyPage(() => import('./pages/ArchivePage'));
+const TimelinePage = lazyPage(() => import('./pages/TimelinePage'));
+
+/** Loads the code of the page at this address, if it has its own. */
+export function preloadPage(pathname: string) {
+  const [first, second] = pathname.split('/').filter(Boolean);
+  const page = first === 'work' ? (second ? WorkStory : WorkIndex) : ({ archive: ArchivePage, timeline: TimelinePage, resume: Resume } as Record<string, typeof Resume | undefined>)[first ?? ''];
+  return page?.preload() ?? Promise.resolve();
+}
 
 /** On navigation: jump to the hash target, or to the top and move focus to the page heading. */
 function PagePosition() {
   const { pathname, hash } = useLocation();
   const previous = useRef<string | null>(null);
   useEffect(() => {
-    if (pathname.replace(/\/$/, '') === '/resume') document.title = 'Résumé — Dhruv Poddar';
     const first = previous.current === null;
     previous.current = pathname;
     let frame = requestAnimationFrame(() => {
@@ -37,7 +45,7 @@ function PagePosition() {
 }
 
 function NotFound() {
-  useMeta('Page not found', 'This page does not exist on Dhruv Poddar’s portfolio.');
+  useMeta(seo.missing);
   return <main className="route-message"><h1>This page isn’t here.</h1><Link to="/">Back to the portfolio</Link></main>;
 }
 

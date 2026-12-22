@@ -11,6 +11,10 @@ export type Section = { label: string; title: string; body: string[]; list?: str
 export type Story = {
   slug: string;
   title: string;
+  /** What it is, in the words someone would search for: completes the page title. */
+  kind: string;
+  /** Date of the last real change, for the sitemap. */
+  updated: string;
   tagline: string;
   intro: string;
   /** Key numbers shown as a row under the overview. */
@@ -49,6 +53,8 @@ export const stories: Story[] = [
   {
     slug: 'rs360',
     title: 'RS360',
+    kind: 'commerce platform case study',
+    updated: '2026-12-22',
     tagline: 'A digital catalogue and commerce platform for RadheShyam Laminates, a Bengaluru supplier of laminates and architectural hardware with more than 25 years in the trade.',
     intro: 'RadheShyam carries a 7,000+ laminate range and hardware from 22+ brands, and choosing from it used to mean leafing through bulky printed catalogues. The work was to turn a complex offline catalogue business into one digital experience that connects product information, pricing, customer journeys and internal operations.',
     meta: [
@@ -75,6 +81,8 @@ export const stories: Story[] = [
   {
     slug: 'rsgl',
     title: 'Radheshyam Greenlam',
+    kind: 'laminate website and 3D room visualizer case study',
+    updated: '2026-12-22',
     tagline: 'The website and stock system for an authorised Greenlam laminate distributor. Find any shade by its code, see it in a room, and ask for a quote.',
     intro: 'Radheshyam Greenlam supplies laminates across Karnataka. Its old website showed none of its stock. I designed and built a new one, with a visualizer that puts any shade on real-looking cabinets and walls.',
     stats: [
@@ -128,6 +136,8 @@ export const stories: Story[] = [
   {
     slug: 'linknest',
     title: 'LinkNest',
+    kind: 'video bookmarking app case study',
+    updated: '2026-12-22',
     tagline: 'A private library for video links and the moments in them worth returning to: save from anywhere, mark the second that matters, search what you wrote. It runs in the browser, with no account and no server.',
     intro: 'A bookmark keeps the video but not the reason you saved it. I wanted the useful part of a video to be as easy to get back to as the link. LinkNest saves links from YouTube, Vimeo, Instagram, TikTok, X, Google Drive and plain video files, lets you mark a moment while it plays and give it a name, and finds that moment again from one search box. I designed and built it, and released it on 2 December 2026.',
     meta: [
@@ -182,6 +192,8 @@ export const stories: Story[] = [
   {
     slug: 'neurotwin',
     title: 'NeuroTwin',
+    kind: 'AI productivity app case study',
+    updated: '2026-12-22',
     tagline: 'An AI-powered productivity companion that helps people build healthier routines through personalised insights, focus sessions, readiness scoring and daily habit tracking.',
     intro: 'NeuroTwin is a product design case study. I took it through the full cycle, from research to high-fidelity UI and a design system, covering onboarding, the dashboard, the productivity tools and settings.',
     meta: [
@@ -205,6 +217,8 @@ export const stories: Story[] = [
   {
     slug: 'skillbridge',
     title: 'SkillBridge',
+    kind: 'skill-swap platform case study',
+    updated: '2026-12-22',
     tagline: 'A free peer-to-peer skill exchange: teach something you know, learn something you want, and no money changes hands.',
     intro: 'SkillBridge pairs people whose skills fit both ways, so each can teach what the other wants to learn. This is the second version: I audited the first build, rethought the product around a single idea, the swap, and rebuilt it full stack, with every rule that matters enforced by the database.',
     meta: [
@@ -233,6 +247,8 @@ export const stories: Story[] = [
   {
     slug: 'logofolio',
     title: 'LogoFolio',
+    kind: 'logo design collection',
+    updated: '2026-12-22',
     tagline: 'A curated set of logo designs exploring typography, symbols and visual identity, with a focus on minimal, character-driven and conceptual marks.',
     intro: 'LogoFolio 2025, Collection I gathers identity work across four kinds of mark: anime logotypes, illustrated character marks, text logos and symbols.',
     meta: [
@@ -252,3 +268,5 @@ export const stories: Story[] = [
 ];
 
 export const storyBySlug = (slug?: string) => stories.find(story => story.slug === slug);
+/** Page title and description of a story. */
+export const storyMeta = (story: Story) => ({ title: `${story.title}: ${story.kind} — Dhruv Poddar`, description: story.tagline });

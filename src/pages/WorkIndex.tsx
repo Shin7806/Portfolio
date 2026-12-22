@@ -5,9 +5,10 @@ import { useMeta } from '../components/Primitives';
 import { projects } from '../data/projects';
 import '../styles/home.css';
 import '../styles/pages.css';
+import { seo } from '../data/seo';
 
 export default function WorkIndex() {
-  useMeta('Work', 'Selected work by Dhruv Poddar: RS360, Radheshyam Greenlam, LinkNest, NeuroTwin, SkillBridge and LogoFolio, each with its own story.');
+  useMeta(seo.work);
   return <SiteFrame closing={<ContactShort />}>
     <section id="work" className="wrap page-head scene-grid" data-grid aria-labelledby="work-heading" tabIndex={-1}>
       <h1 id="work-heading">Work</h1>

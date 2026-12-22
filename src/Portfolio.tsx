@@ -6,10 +6,11 @@ import ToolStack from './components/ToolStack';
 import Lab from './components/Lab';
 import Contact from './components/Contact';
 import { useMeta } from './components/Primitives';
+import { seo } from './data/seo';
 import './styles/home.css';
 
 export default function Portfolio() {
-  useMeta('Dhruv Poddar', 'Dhruv Poddar is a product designer in Bengaluru who designs and builds interfaces end to end: RS360, NeuroTwin, SkillBridge and LogoFolio.');
+  useMeta(seo.home);
   return <SiteFrame closing={<Contact />}>
     <Hero />
     <Work />
