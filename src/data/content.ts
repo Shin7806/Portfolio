@@ -19,7 +19,7 @@ export const projects = [
     "role": "Live Implementation",
     "description": "Peer-to-peer skill exchange platform designed and developed end-to-end.",
     "image": null,
-    "href": "https://skill-bridge-shin7806s-projects.vercel.app/",
+    "href": "https://the-skillbridge.vercel.app/",
     "cursor": "VIEW LIVE APP ↗",
     "visualType": "code-ui"
   },
@@ -256,7 +256,7 @@ export const events = [
     "title": "SkillBridge — Shipped",
     "body": "Designed and developed SkillBridge — a peer-to-peer learning platform. First project where I owned both design and frontend implementation end-to-end.",
     "type": "project",
-    "link": "https://skill-bridge-shin7806s-projects.vercel.app/"
+    "link": "https://the-skillbridge.vercel.app/"
   },
   {
     "year": "2026",

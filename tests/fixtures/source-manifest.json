@@ -1,7 +1,7 @@
 {
   "src/data/content.ts": {
     "source": "src/portfolio/content.ts",
-    "sha256": "9215492ade061f6565181c0e947478cf8ca1ab68593c1e472e6c3844a31854a7"
+    "sha256": "cd61b1a6d9a13514fc6a5491912ca4744763082d38d12503f568682c9c6c18ad"
   },
   "public/logo.svg": {
     "source": "public/logo.svg",

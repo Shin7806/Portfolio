@@ -227,7 +227,7 @@ export const stories: Story[] = [
       { label: 'Stack', value: 'React 19, TypeScript, Tailwind CSS 4, TanStack Query, Supabase' },
       { label: 'Status', value: 'Live' },
     ],
-    link: { label: 'Visit the live app', href: 'https://skill-bridge-shin7806s-projects.vercel.app/' },
+    link: { label: 'Visit the live app', href: 'https://the-skillbridge.vercel.app/' },
     cover: { base: '/projects/skillbridge', alt: 'SkillBridge landing page: “Teach what you know. Learn what you don’t.” with Get started free and a live count of members and skills.', widths: [720, 1440], width: 1440, height: 900 },
     motion: { base: '/work/skillbridge/motion', caption: 'Browsing the SkillBridge landing page, from the promise into the four-step demo.' },
     sections: [
