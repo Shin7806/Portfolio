@@ -2,18 +2,19 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://dhruvpoddar.is-a.dev/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <image:image><image:loc>https://dhruvpoddar.is-a.dev/projects/rs360-thumb-600.webp</image:loc></image:image>
     <image:image><image:loc>https://dhruvpoddar.is-a.dev/projects/rsgl-thumb-600.webp</image:loc></image:image>
     <image:image><image:loc>https://dhruvpoddar.is-a.dev/projects/linknest-thumb-600.webp</image:loc></image:image>
-    <image:image><image:loc>https://dhruvpoddar.is-a.dev/projects/neurotwin-thumb-600.webp</image:loc></image:image>
+    <image:image><image:loc>https://dhruvpoddar.is-a.dev/projects/vesper-thumb-600.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://dhruvpoddar.is-a.dev/work/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <image:image><image:loc>https://dhruvpoddar.is-a.dev/projects/rs360-thumb-600.webp</image:loc></image:image>
     <image:image><image:loc>https://dhruvpoddar.is-a.dev/projects/rsgl-thumb-600.webp</image:loc></image:image>
     <image:image><image:loc>https://dhruvpoddar.is-a.dev/projects/linknest-thumb-600.webp</image:loc></image:image>
+    <image:image><image:loc>https://dhruvpoddar.is-a.dev/projects/vesper-thumb-600.webp</image:loc></image:image>
     <image:image><image:loc>https://dhruvpoddar.is-a.dev/projects/neurotwin-thumb-600.webp</image:loc></image:image>
     <image:image><image:loc>https://dhruvpoddar.is-a.dev/projects/skillbridge-thumb-600.webp</image:loc></image:image>
     <image:image><image:loc>https://dhruvpoddar.is-a.dev/projects/logofolio-thumb-600.webp</image:loc></image:image>
@@ -56,6 +57,23 @@
     <image:image><image:loc>https://dhruvpoddar.is-a.dev/work/linknest/mobile-library-780.webp</image:loc></image:image>
     <image:image><image:loc>https://dhruvpoddar.is-a.dev/work/linknest/mobile-search-780.webp</image:loc></image:image>
     <image:image><image:loc>https://dhruvpoddar.is-a.dev/work/linknest/mobile-player-780.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://dhruvpoddar.is-a.dev/work/vesper/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <image:image><image:loc>https://dhruvpoddar.is-a.dev/work/vesper/folds-1440.webp</image:loc></image:image>
+    <image:image><image:loc>https://dhruvpoddar.is-a.dev/work/vesper/hinge-1440.webp</image:loc></image:image>
+    <image:image><image:loc>https://dhruvpoddar.is-a.dev/work/vesper/exploded-1440.webp</image:loc></image:image>
+    <image:image><image:loc>https://dhruvpoddar.is-a.dev/work/vesper/dusk-1440.webp</image:loc></image:image>
+    <image:image><image:loc>https://dhruvpoddar.is-a.dev/work/vesper/night-1440.webp</image:loc></image:image>
+    <image:image><image:loc>https://dhruvpoddar.is-a.dev/work/vesper/field-1440.webp</image:loc></image:image>
+    <image:image><image:loc>https://dhruvpoddar.is-a.dev/work/vesper/workbench-1440.webp</image:loc></image:image>
+    <image:image><image:loc>https://dhruvpoddar.is-a.dev/work/vesper/drawing-1440.webp</image:loc></image:image>
+    <image:image><image:loc>https://dhruvpoddar.is-a.dev/work/vesper/making-1440.webp</image:loc></image:image>
+    <image:image><image:loc>https://dhruvpoddar.is-a.dev/work/vesper/mobile-opening-780.webp</image:loc></image:image>
+    <image:image><image:loc>https://dhruvpoddar.is-a.dev/work/vesper/mobile-inside-780.webp</image:loc></image:image>
+    <image:image><image:loc>https://dhruvpoddar.is-a.dev/work/vesper/mobile-field-780.webp</image:loc></image:image>
+    <image:image><image:loc>https://dhruvpoddar.is-a.dev/work/vesper/mobile-workbench-780.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://dhruvpoddar.is-a.dev/work/neurotwin/</loc>
