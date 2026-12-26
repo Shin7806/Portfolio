@@ -10,13 +10,13 @@ import { stories, storyMeta } from './data/work';
 export type Page = PageMeta & { path: string; source?: string; updated: string; image: string; data: object[] };
 
 /** Bump a page's date when its content really changes: search engines use it to decide what to fetch again. */
-const updated: Record<string, string> = { '/': '2026-12-22', '/work/': '2026-12-22', '/archive/': '2026-12-22', '/timeline/': '2026-12-22', '/resume/': '2026-12-22' };
+const updated: Record<string, string> = { '/': '2026-12-26', '/work/': '2026-12-26', '/archive/': '2026-12-22', '/timeline/': '2026-12-22', '/resume/': '2026-12-22' };
 
 export function pages(site: string): Page[] {
   const person = {
     '@type': 'Person', '@id': `${site}/#person`, name: siteName, url: `${site}/`, jobTitle: profile.role, email: `mailto:${profile.email}`,
     address: { '@type': 'PostalAddress', addressLocality: 'Bengaluru', addressCountry: 'IN' },
-    knowsAbout: ['Product design', 'UX design', 'Interface design', 'Design systems', 'Brand identity', 'Front-end development'],
+    knowsAbout: ['Product design', 'UX design', 'Interface design', 'Design systems', '3D modelling', 'Brand identity', 'Front-end development'],
     sameAs: ['https://www.linkedin.com/in/dhruvpoddar/', 'https://github.com/Shin7806', 'https://www.behance.net/shinchangfx', 'https://www.instagram.com/_shinchan_op/'],
   };
   const author = { '@id': person['@id'] };

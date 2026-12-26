@@ -23,7 +23,7 @@ const neuro = find('NeuroTwin');
 const skill = find('SkillBridge');
 const logo = find('LogoFolio');
 
-/** Newest products first (RS360, Radheshyam Greenlam, LinkNest), then the three original projects in their original order. */
+/** Newest products first (RS360, Radheshyam Greenlam, LinkNest, Vesper / 01), then the three original projects in their original order. */
 export const projects: Project[] = [
   {
     id: 'rs360',
@@ -57,6 +57,17 @@ export const projects: Project[] = [
     href: 'https://the-linknest.vercel.app/',
     hrefLabel: 'Open app',
     preview: { base: '/projects/linknest-thumb', alt: 'LinkNest: the bookmark-tag icon beside the LinkNest wordmark.' },
+  },
+  {
+    id: 'vesper',
+    title: 'Vesper / 01',
+    role: '3D product concept and creative development',
+    year: '2026',
+    summary: 'A concept speaker that plays to one person and leaves the table quiet. Modelled in Blender, and yours to take apart in real-time 3D.',
+    details: '/work/vesper',
+    href: 'https://vesper-01.vercel.app/',
+    hrefLabel: 'Explore in 3D',
+    preview: { base: '/projects/vesper-thumb', alt: 'Vesper: a dark ring between two porcelain shells at dusk, in front of its wordmark.' },
   },
   {
     id: 'neurotwin',

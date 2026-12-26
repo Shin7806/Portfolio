@@ -23,7 +23,7 @@ export type Story = {
   link: { label: string; href: string };
   cover: Shot;
   /** A short clip of the live product's main page, shown in place of the cover image. */
-  motion?: { base: string; caption: string };
+  motion?: { base: string; caption: string; ratio?: number };
   sections: Section[];
   outcome?: { title: string; body: string[] };
 };
@@ -48,6 +48,11 @@ const ln = (file: string, alt: string, phone = false): Shot => phone
 const rs = (file: string, alt: string, phone = false): Shot => phone
   ? { base: `/work/rs360/${file}`, alt, widths: [390, 780], width: 780, height: 1688, phone }
   : { base: `/work/rs360/${file}`, alt, widths: [720, 1440], width: 1440, height: 900 };
+/** Vesper images from scripts/vesper-media.mjs (720/1440 stills, 390/780 phone). */
+const vs = (file: string, alt: string, phone = false): Shot => phone
+  ? { base: `/work/vesper/${file}`, alt, widths: [390, 780], width: 780, height: 1688, phone }
+  : { base: `/work/vesper/${file}`, alt, widths: [720, 1440], width: 1440, height: 720 };
+const bench: Shot = { ...vs('workbench', 'The Vesper workbench: a part list on the left, the diaphragm picked out in the middle with its size and materials, and three sliders below.'), height: 810 };
 
 export const stories: Story[] = [
   {
@@ -188,6 +193,59 @@ export const stories: Story[] = [
       ] } },
     ],
     outcome: { title: 'Released as 1.0.', body: ['LinkNest 1.0 went live on 2 December 2026, free and MIT licensed. Anyone can open it and look around a sample library of Blender’s open films before saving anything of their own.', 'Building it without a server meant designing for the hard parts in the open: backups people actually make, imports that can be undone, and copy that says exactly where the data is.'] },
+  },
+  {
+    slug: 'vesper',
+    title: 'Vesper / 01',
+    kind: '3D concept speaker in Blender and three.js',
+    updated: '2026-12-26',
+    tagline: 'A concept speaker that plays to one person and leaves the rest of the table quiet. Modelled in Blender, then brought to the browser, where you can take it apart.',
+    intro: 'You want music. The person across the table wants quiet. Headphones shut you off, and a speaker fills the room. For a while I’d been imagining something in between: a beautiful object that builds the sound around you and disturbs no one else. Vesper is that idea, modelled down to the screws.',
+    stats: [
+      { value: '37', label: 'components, each one modelled' },
+      { value: '24', label: 'emitters that aim the sound' },
+      { value: '8', label: 'chapters, told as one evening' },
+      { value: '2 weeks', label: 'from first version to final rebuild' },
+    ],
+    meta: [
+      { label: 'Role', value: 'Concept, product design, 3D and creative development' },
+      { label: 'Year', value: '2026' },
+      { label: 'Tools', value: 'Blender, Python, three.js, GLSL, React, Web Audio, Figma' },
+      { label: 'Status', value: 'Self-initiated concept, live to explore' },
+    ],
+    link: { label: 'Explore Vesper', href: 'https://vesper-01.vercel.app/' },
+    cover: vs('dusk', 'Vesper at dusk: a dark ring between two curved porcelain shells, standing on still water in front of its own name.'),
+    motion: { base: '/work/vesper/motion', caption: 'Vesper from dusk to night: the shells open, the ring comes apart, sound crosses the water, and the object turns into a drawing.', ratio: 16 / 9 },
+    sections: [
+      { label: 'The object', title: 'Open to listen. Close for quiet.', body: ['Two porcelain shells hang on hinges around a ring. Open them and Vesper is listening. Close them and it’s off. The shape itself tells you which.'], shots: [vs('folds', 'Close-up of the ring: fine titanium folds glowing amber beside the edge of a porcelain shell.'), vs('hinge', 'Close-up of the hinge where a porcelain shell meets the dark metal base.')] },
+      { label: 'Inside', title: 'Nothing in there is a prop', body: ['I wanted it to hold up when you open it. The circuit boards, magnets, battery cells and threaded screws are all modelled in real measurements, and every one can be pulled out and looked at.'], clip: { base: '/work/vesper/apart-clip', caption: 'All 37 components separating, then closing again.', ratio: 1000 / 560 }, table: { columns: ['Part', 'Detail'], rows: [
+        ['Diaphragm', '120 folds of titanium, coloured by heat from straw to blue'],
+        ['Voice coil', '27 turns of wire'],
+        ['Base', 'Battery cells, main board, ballast and a dial'],
+        ['Size', '269.8 × 265.9 × 105.6 mm'],
+      ] }, shots: [vs('exploded', 'Vesper fully apart above the water: the rings in a row, one shell split into layers, and the base opened up below.')] },
+      { label: 'The story', title: 'One scroll is one evening', body: ['Vesper means evening, so the sun runs the page. It starts just below the horizon and ends in full night, and the light, the colours and the stars all follow it.'], shots: [vs('dusk', 'The opening at dusk, with a pink horizon behind the VESPER wordmark.'), vs('night', 'The closing at night: the ring glows amber against a deep blue sky.')] },
+      { label: 'Sound', title: 'Sound you can see', body: ['How do you show quiet? Drag a listener across the water and the beam follows, with the loudness worked out for everyone else at the table. The bells you hear are made live in the browser, and each note sends a ripple out from the base.'], clip: { base: '/work/vesper/waves-clip', caption: 'Each note crosses the water as one thin wave.', ratio: 1000 / 560 }, shots: [vs('field', 'The sound field at night: one bright beam reaches the listener while the paths to everyone else stay dim.')] },
+      { label: 'Workbench', title: 'Then it’s yours to take apart', body: ['At the end you get the controls: turn it, slice through it, change the hour, inspect any part or save a picture. The first version was hard to use, so I simplified it.'], shots: [bench], table: { columns: ['First version', 'Now'], rows: [
+        ['Controls that looked like knobs', 'Three sliders that show what they do: rings spreading apart, a cut line and a strip of sky'],
+        ['All 37 parts in one long list', 'Three menus: ring, shells and base. Point at a part and its menu opens.'],
+      ] } },
+      { label: 'Making it', title: 'From a rough idea to porcelain', body: ['The model is built by scripts in real measurements, so one command rebuilds everything from the screws to the web files. Glaze, machined metal and heat colour are calculated rather than painted on, which keeps them sharp up close.'], table: { columns: ['Step', 'How'], rows: [
+        ['First ideas', 'ChatGPT, to talk the concept through and get it started'],
+        ['Model and rebuild', 'Blender and Python, working with Claude'],
+        ['Design tweaks', 'Figma'],
+        ['Interface', 'React, with components chosen through my own UI library skill'],
+        ['Real-time 3D', 'three.js and custom shaders'],
+      ] }, shots: [vs('drawing', 'Vesper as a fine ink line drawing on pale grey, made live from the 3D scene.'), vs('making', 'One Vesper split into bands of clay, soft shadow and rainbow-coloured surface directions.')] },
+      { label: 'Hardest part', title: 'Making all that detail run', body: ['The model was the hardest part, and getting it light enough for a browser came right behind.'], table: { columns: ['Problem', 'Fix'], rows: [
+        ['Too heavy for phones', 'A second model with less than half the triangles: 3.9 MB instead of 6.9 MB'],
+        ['Different graphics cards', 'It times each frame, then adjusts detail to stay smooth'],
+        ['Saving a picture froze the page for about 7 seconds', 'Moved to the background. It now takes 1 to 1.5 seconds.'],
+        ['Text got lost in the sunset', 'Every line was measured against the live picture and the shading adjusted'],
+      ] } },
+      { label: 'Mobile', title: 'The whole evening, on a phone', body: ['Every chapter and the full workbench fit a small screen, using the lighter model.'], shots: [vs('mobile-opening', 'Vesper on a phone: the opening at dusk with “Take it apart” and “Turn on sound”.', true), vs('mobile-inside', 'Vesper on a phone: the shells open and the ring turned to the side.', true), vs('mobile-field', 'Vesper on a phone: “Move the listener”, with loudness figures around the beam.', true), vs('mobile-workbench', 'Vesper on a phone: the workbench with its three sliders.', true)] },
+    ],
+    outcome: { title: 'A concept, and a clear one.', body: ['Vesper hasn’t been manufactured, and private sound from an object this size hasn’t been tested. What’s real is the design, the model and the site, all live to explore.', 'Next, I’d make it simpler still. It looks futuristic, but the idea is an easy one: your music, only for you.'] },
   },
   {
     slug: 'neurotwin',

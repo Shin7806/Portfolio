@@ -76,7 +76,7 @@ export default function WorkStory() {
         <dl className="story-meta">{story.meta.map(item => <div key={item.label}><dt>{item.label}</dt><dd>{item.value}</dd></div>)}</dl>
       </header>
 
-      <div className="wrap story-cover">{story.motion ? <MotionClip base={story.motion.base} caption={story.motion.caption} priority /> : <Figure shot={story.cover} priority sizes="(min-width: 1300px) 1200px, 92vw" />}</div>
+      <div className="wrap story-cover">{story.motion ? <MotionClip base={story.motion.base} caption={story.motion.caption} ratio={story.motion.ratio} priority /> : <Figure shot={story.cover} priority sizes="(min-width: 1300px) 1200px, 92vw" />}</div>
 
       <section className="section-space" aria-labelledby="overview-heading">
         <div className="wrap story-row">
