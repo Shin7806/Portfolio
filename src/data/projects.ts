@@ -67,7 +67,7 @@ export const projects: Project[] = [
     details: '/work/vesper',
     href: 'https://vesper-01.vercel.app/',
     hrefLabel: 'Explore in 3D',
-    preview: { base: '/projects/vesper-thumb', alt: 'Vesper: a dark ring between two porcelain shells at dusk, in front of its wordmark.' },
+    preview: { base: '/projects/vesper-thumb', alt: 'Vesper: the ring-and-shells mark beside the Vesper wordmark.' },
   },
   {
     id: 'neurotwin',
