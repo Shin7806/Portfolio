@@ -23,7 +23,7 @@ const neuro = find('NeuroTwin');
 const skill = find('SkillBridge');
 const logo = find('LogoFolio');
 
-/** Newest products first (RS360, Radheshyam Greenlam, LinkNest, Vesper / 01), then the three original projects in their original order. */
+/** The first six are the home page grid, in this order; /work lists them all. */
 export const projects: Project[] = [
   {
     id: 'rs360',
@@ -70,15 +70,15 @@ export const projects: Project[] = [
     preview: { base: '/projects/vesper-thumb', alt: 'Vesper: the ring-and-shells mark beside the Vesper wordmark.' },
   },
   {
-    id: 'neurotwin',
-    title: neuro.title,
-    role: neuro.role,
-    year: neuro.year,
-    summary: neuro.description,
-    details: '/work/neurotwin',
-    href: neuro.href,
-    hrefLabel: 'View on Behance',
-    preview: { base: '/projects/neurotwin-thumb', alt: 'NeuroTwin logo with the line “Your AI productivity twin, built around you.”' },
+    id: 'rittai',
+    title: 'rittai',
+    role: 'AI tool and 3D web',
+    year: '2026',
+    summary: 'Give Claude Code a blueprint or a picture, and get a 3D page where the object turns, comes apart and goes back together.',
+    details: '/work/rittai',
+    href: 'https://shin7806.github.io/rittai/',
+    hrefLabel: 'Open guide',
+    preview: { base: '/projects/rittai-thumb', alt: 'rittai: its Japanese name 立体 in orange beside the rittai wordmark.' },
   },
   {
     id: 'skillbridge',
@@ -90,6 +90,17 @@ export const projects: Project[] = [
     href: skill.href,
     hrefLabel: 'Visit website',
     preview: { base: '/projects/skillbridge-thumb', alt: 'SkillBridge logo on a dark background.' },
+  },
+  {
+    id: 'neurotwin',
+    title: neuro.title,
+    role: neuro.role,
+    year: neuro.year,
+    summary: neuro.description,
+    details: '/work/neurotwin',
+    href: neuro.href,
+    hrefLabel: 'View on Behance',
+    preview: { base: '/projects/neurotwin-thumb', alt: 'NeuroTwin logo with the line “Your AI productivity twin, built around you.”' },
   },
   {
     id: 'logofolio',

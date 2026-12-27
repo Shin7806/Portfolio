@@ -1,13 +1,15 @@
 import sizes from './work-images.json';
 
 /** One image on a story page: <base>-<width>.(avif|webp) under public/. */
-export type Shot = { base: string; alt: string; widths: [number, number]; width: number; height: number; caption?: string; phone?: boolean };
+export type Shot = { base: string; alt: string; widths: [number, number]; width: number; height: number; caption?: string; phone?: boolean; small?: boolean };
+/** One finished build in the tabbed example viewer. `live` opens on the page only after a click. */
+export type Example = { id: string; name: string; from: string; body: string; facts: [string, string][]; live: string; shots: Shot[]; credit?: { text: string; label: string; href: string } };
 /** A short muted clip shown beside a section's text (compact, not full width). `ratio` is width / height. */
 /** `corner` moves the pause control when the clip's own controls sit top-right. */
 export type Clip = { base: string; caption: string; ratio: number; corner?: 'top' | 'bottom' };
 /** A two-column fact table inside a section (e.g. Part | What it does). */
 export type Table = { columns: [string, string]; rows: [string, string][] };
-export type Section = { label: string; title: string; body: string[]; list?: string[]; shots?: Shot[]; clip?: Clip; table?: Table };
+export type Section = { label: string; title: string; body: string[]; list?: string[]; shots?: Shot[]; clip?: Clip; table?: Table; examples?: Example[]; side?: Shot };
 export type Story = {
   slug: string;
   title: string;
@@ -21,6 +23,8 @@ export type Story = {
   stats?: { value: string; label: string }[];
   meta: { label: string; value: string }[];
   link: { label: string; href: string };
+  /** A second, quieter link, such as the source code. */
+  source?: { label: string; href: string };
   cover: Shot;
   /** A short clip of the live product's main page, shown in place of the cover image. */
   motion?: { base: string; caption: string; ratio?: number };
@@ -53,6 +57,8 @@ const vs = (file: string, alt: string, phone = false): Shot => phone
   ? { base: `/work/vesper/${file}`, alt, widths: [390, 780], width: 780, height: 1688, phone }
   : { base: `/work/vesper/${file}`, alt, widths: [720, 1440], width: 1440, height: 720 };
 const bench: Shot = { ...vs('workbench', 'The Vesper workbench: a part list on the left, the diaphragm picked out in the middle with its size and materials, and three sliders below.'), height: 810 };
+/** rittai images from scripts/rittai-media.mjs (720/1440, or 640/1280 for the smaller originals). */
+const rt = (file: string, alt: string, caption?: string, width = 1440, height = 810): Shot => ({ base: `/work/rittai/${file}`, alt, caption, widths: [width / 2, width], width, height });
 
 export const stories: Story[] = [
   {
@@ -248,29 +254,55 @@ export const stories: Story[] = [
     outcome: { title: 'A concept, and a clear one.', body: ['Vesper hasn’t been manufactured, and private sound from an object this size hasn’t been tested. What’s real is the design, the model and the site, all live to explore.', 'Next, I’d make it simpler still. It looks futuristic, but the idea is an easy one: your music, only for you.'] },
   },
   {
-    slug: 'neurotwin',
-    title: 'NeuroTwin',
-    kind: 'AI productivity app case study',
-    updated: '2026-12-22',
-    tagline: 'An AI-powered productivity companion that helps people build healthier routines through personalised insights, focus sessions, readiness scoring and daily habit tracking.',
-    intro: 'NeuroTwin is a product design case study. I took it through the full cycle, from research to high-fidelity UI and a design system, covering onboarding, the dashboard, the productivity tools and settings.',
+    slug: 'rittai',
+    title: 'rittai',
+    kind: 'blueprint and picture to 3D web page tool',
+    updated: '2026-12-27',
+    tagline: 'Give Claude Code a blueprint or a picture of an object. Get a 3D page where it turns, comes apart and goes back together.',
+    intro: 'A blueprint is flat. So is a photo. Showing the object in 3D normally takes modelling skills and a lot of time. I wanted it to take one message: send a picture, get an interactive page, and keep the object’s own art style. That became rittai (立体, Japanese for “solid”), a free skill for Claude Code.',
     meta: [
-      { label: 'Role', value: 'Product design' },
-      { label: 'Year', value: '2026' },
-      { label: 'Type', value: 'Design case study' },
-      { label: 'Tools', value: 'Figma' },
+      { label: 'Credit', value: 'Made by Dhruv Poddar, with Claude Code' },
+      { label: 'Date', value: 'December 2026' },
+      { label: 'Tools', value: 'Claude Code, Three.js, Vite, Python with OpenCV, Playwright' },
+      { label: 'Status', value: 'Version 1.0.2, open source (MIT)' },
     ],
-    link: { label: 'View on Behance', href: 'https://www.behance.net/gallery/251900711/NeuroTwin-Product-Design-Case-Study' },
-    cover: { base: '/projects/neurotwin', alt: 'NeuroTwin cover: the product name above Focus, Sleep and Habits tags and the line “Your AI productivity twin, built around you.”', widths: [720, 1440], width: 1440, height: 900 },
+    link: { label: 'Open the guide', href: 'https://shin7806.github.io/rittai/' },
+    source: { label: 'GitHub', href: 'https://github.com/Shin7806/rittai' },
+    cover: rt('truck', 'The finished wooden log truck in 3D: a red cab, pale wood and a stack of brown logs, standing on a workbench.'),
+    motion: { base: '/work/rittai/motion', caption: 'The log truck starts in pieces and puts itself together, part by part.', ratio: 16 / 9 },
     sections: [
-      { label: 'Problem', title: 'A system before screens', body: ['The starting point: students struggle to balance study consistency, sleep, focus and daily performance. NeuroTwin answers with an AI productivity system that analyses daily behaviour, optimises focus sessions, improves lifestyle balance and gives personal insights.', 'Everything sits on a small system: one typeface, Inter, in several weights, and a short set of primary and secondary colour tokens built on a calm violet.'], shots: [shot('neurotwin/system', 'The NeuroTwin problem and solution, the Inter type specimen, and the primary and secondary colour tokens.')] },
-      { label: 'Landing', title: 'A calm first impression', body: ['The landing page introduces the product with a quiet, AI-forward identity: clear product messaging, a minimal SaaS layout and one focused call to action.'], shots: [shot('neurotwin/landing', 'The NeuroTwin landing page: “Your AI productivity twin, built around you.” beside a glowing orb.')] },
-      { label: 'Onboarding', title: 'Personalised from the start', body: ['After signing in, people build a productivity profile, so the first dashboard they see is already shaped around them.'], shots: [shot('neurotwin/onboarding', 'NeuroTwin onboarding: the login screen, then the “Build your productivity profile” form.')] },
-      { label: 'Dashboard', title: 'Understand your performance', body: ['The dashboard brings the day’s scores, a weekly performance chart and personalised insights onto one screen.'], shots: [shot('neurotwin/dashboard', 'The NeuroTwin dashboard with summary scores, a weekly performance bar chart and personalised insights.')] },
-      { label: 'Daily rhythm', title: 'Measure, improve, repeat', body: ['Daily use is built around a loop: personalised insights, a daily check-in and a focused work session with a timer.'], shots: [shot('neurotwin/rhythm', 'Three NeuroTwin screens: personalised insights, the daily check-in and a 25-minute focus session.')] },
-      { label: 'Settings', title: 'Personalised control', body: ['Settings keep the profile, preferences and appearance in one place, so the product adapts without getting in the way.'], shots: [shot('neurotwin/settings', 'NeuroTwin settings: profile details, preferences and appearance options.')] },
+      { label: 'How it works', title: 'You approve it before it’s built', body: ['My part was the idea, the direction and the quality bar. The rule I cared about most: nothing gets built until you’ve seen every side and said yes.'], table: { columns: ['Step', 'What happens'], rows: [
+        ['Send', 'One message with a blueprint or a picture'],
+        ['Measure', 'It measures the picture and names every part'],
+        ['Approve', 'You check one sheet that shows all sides'],
+        ['Build and test', 'It builds the object from parts in code, then tests it against your picture'],
+      ] }, shots: [rt('blueprint-views', 'The log truck blueprint: side, front and top views in white lines on blue, with sizes and a parts list.', 'The blueprint'), rt('truck', 'The finished log truck in 3D, built from that blueprint.', 'The result')] },
+      { label: 'Examples', title: 'Pick one and take it apart', body: ['Four finished builds. Click through the pictures, or open one in 3D right here.'], examples: [
+        { id: 'truck', name: 'Log truck', from: 'From a blueprint', body: 'The sheet had three views, 13 sizes and eight steps. rittai also caught a mistake on it: the 8 mm axle couldn’t fit, so it used 5 mm.', facts: [['Parts', '39'], ['Outline match', '99.998% with the blueprint’s side view']], live: 'https://shin7806.github.io/rittai/examples/log-truck.html', shots: [
+          rt('truck', 'The log truck finished and standing on a workbench.', 'Finished'), { ...rt('blueprint', 'The full log truck blueprint with three views, a parts list and eight building steps.', 'Blueprint'), height: 1056 }, rt('steps', 'Step 6 of 8: the truck half built, with the bonnet going on in front of the cab.', 'Step by step'), rt('truck-apart', 'The log truck taken apart, with every part floating and named.', 'Apart'), rt('sizes', 'The log truck in a dark studio with its written sizes drawn on it.', 'Sizes')] },
+        { id: 'katanas', name: 'Three katanas', from: 'From one picture', body: 'Zoro’s swords from One Piece. Each one opens with its own story card, and the scene switches between a night dojo and a dark studio.', facts: [['Parts', '48, plus one rope'], ['Outline match', '99.989%, from the picture’s own angle']], live: 'https://shin7806.github.io/rittai/examples/katanas.html', credit: { text: 'Reference picture:', label: 'Rolimons', href: 'https://www.rolimons.com/item/127789079141727' }, shots: [
+          rt('dojo', 'Three crossed katanas tied with rope, in front of a round window in a night dojo.', 'Night dojo'), { base: '/work/rittai/katanas-reference', alt: 'Reference picture: three crossed katanas tied with rope, on a plain purple background.', caption: 'Reference', widths: [210, 420], width: 420, height: 420, small: true }, rt('open', 'The three swords side by side, each with a story card beside it.', 'Stories'), rt('apart', 'One katana taken apart, with the blade, guard, grip and scabbard named.', 'Apart'), rt('rope', 'The rope coming off the swords in one long piece.', 'Rope')] },
+        { id: 'caldera', name: 'Caldera', from: 'An original bike', body: 'My own battle bike, inspired by Flame Kaiser from Idaten Jump. It has its own crest, a rider and a riding showcase.', facts: [['Part groups', '15'], ['Outline match', '99.98% with its own approved side drawing']], live: 'https://shin7806.github.io/rittai/examples/caldera.html', shots: [
+          rt('caldera', 'Caldera and its rider on a volcano trail at sunset.', 'With rider'), rt('caldera-apart', 'Caldera taken apart into named groups in front of a volcano.', 'Apart'), rt('caldera-crest', 'The hexagon Caldera crest up close: a cut-open volcano with three embers.', 'Crest', 1280, 720)] },
+        { id: 'tsubame', name: 'Tsubame', from: 'An original flight rig', body: 'Inspired by the ODM gear from Attack on Titan. The same rig in four views: assembled, in its trunk, sorted by material and in flight.', facts: [['Views', '4'], ['Outline match', 'None. It’s an own design, so there’s no picture to match']], live: 'https://shin7806.github.io/rittai/examples/tsubame.html', shots: [
+          rt('tsubame', 'The Tsubame flight rig on a pale figure, with every part named.', 'Assembled', 1280, 764), rt('tsubame-case', 'The rig packed into an open travel trunk, each part in its own bed.', 'In its trunk', 1280, 764), rt('tsubame-materials', 'The same parts sorted by material on six stands.', 'By material', 1280, 764), rt('tsubame-flight', 'A dark figure swinging between towers with the rig at sunset.', 'In flight', 1280, 764)] },
+      ] },
+      { label: 'Feedback', title: 'The first katanas weren’t good enough', body: ['I kept sending them back until they felt right. These are the notes that changed them most.'], table: { columns: ['First version', 'After my feedback'], rows: [
+        ['No gloss or texture, and morphed shapes', 'Rebuilt with clean shapes and proper highlights'],
+        ['The middle sword was a bare blade', 'It sits in a white cover, like in the picture'],
+        ['The rope', 'Now comes off as one full rope'],
+        ['The studio and buttons', 'A darker studio with a vignette, and curved frosted glass buttons'],
+      ] } },
+      { label: 'The limit', title: 'Great with objects, weak with hands', body: ['I tried characters too. Hands, faces and loose cloth were weak, so I aimed rittai at objects and blueprints instead.'], side: rt('nao', 'Nao, a test character with purple hair and a green coat, holding up a lantern at dusk.', 'Nao, the character test. The front matches the drawing, but the hands stay one simple shape.', 1280, 720) },
+      { label: 'Measured', title: 'What the numbers mean', body: ['A match compares the outline from one angle. It doesn’t say the whole model is that accurate.'], table: { columns: ['Compared', 'Outline match'], rows: [
+        ['Log truck, side view', '99.998% with the blueprint'],
+        ['Log truck, other drawn sides', '99.4% to 99.6%, at most 0.8 mm off'],
+        ['Katanas', '99.989% with the picture'],
+        ['Caldera', '99.98% with its approved side drawing. A stricter side check gave 96.5%, below the 99% target.'],
+        ['Speed at 1920 × 1080', '136 to 145 frames a second on an RTX 3050 laptop, 56 to 130 on a built-in Intel chip'],
+      ] } },
     ],
-    outcome: { title: 'Designed for better focus. Built for better habits.', body: ['The full case study, with every screen, is on Behance.'] },
+    outcome: { title: 'Free for anyone to use.', body: ['rittai is out with five live examples and an interactive guide. What you get is one HTML file that opens with a double click. There’s no AI mesh generator behind it: the 3D is built from parts in code.', 'It was inspired by dotta-experiments and img2threejs.'] },
   },
   {
     slug: 'skillbridge',
@@ -301,6 +333,31 @@ export const stories: Story[] = [
       { label: 'What I took from it', title: 'Measure before you design', body: ['The most useful number in the project was not on any screen: 3 two-way pairs out of 136. It changed the matching design more than any mockup did, and it is why one-way matches and Asks exist. Auditing the live product and its data before redesigning saved building the wrong thing twice.'] },
     ],
     outcome: { title: 'A working exchange, end to end.', body: ['Version two is live. Matching, proposals, chat, sessions, vouches and the safety controls all work end to end, and each rule is enforced by Postgres rather than the browser. The first version’s tables were moved to a separate schema rather than dropped, so nothing was lost in the rebuild.', 'In November 2026, 18 members share 20 skills. The idea the plan leaves for later is swap circles, where A teaches B, B teaches C and C teaches A, once there is enough real usage to justify a three-way flow.'] },
+  },
+  {
+    slug: 'neurotwin',
+    title: 'NeuroTwin',
+    kind: 'AI productivity app case study',
+    updated: '2026-12-22',
+    tagline: 'An AI-powered productivity companion that helps people build healthier routines through personalised insights, focus sessions, readiness scoring and daily habit tracking.',
+    intro: 'NeuroTwin is a product design case study. I took it through the full cycle, from research to high-fidelity UI and a design system, covering onboarding, the dashboard, the productivity tools and settings.',
+    meta: [
+      { label: 'Role', value: 'Product design' },
+      { label: 'Year', value: '2026' },
+      { label: 'Type', value: 'Design case study' },
+      { label: 'Tools', value: 'Figma' },
+    ],
+    link: { label: 'View on Behance', href: 'https://www.behance.net/gallery/251900711/NeuroTwin-Product-Design-Case-Study' },
+    cover: { base: '/projects/neurotwin', alt: 'NeuroTwin cover: the product name above Focus, Sleep and Habits tags and the line “Your AI productivity twin, built around you.”', widths: [720, 1440], width: 1440, height: 900 },
+    sections: [
+      { label: 'Problem', title: 'A system before screens', body: ['The starting point: students struggle to balance study consistency, sleep, focus and daily performance. NeuroTwin answers with an AI productivity system that analyses daily behaviour, optimises focus sessions, improves lifestyle balance and gives personal insights.', 'Everything sits on a small system: one typeface, Inter, in several weights, and a short set of primary and secondary colour tokens built on a calm violet.'], shots: [shot('neurotwin/system', 'The NeuroTwin problem and solution, the Inter type specimen, and the primary and secondary colour tokens.')] },
+      { label: 'Landing', title: 'A calm first impression', body: ['The landing page introduces the product with a quiet, AI-forward identity: clear product messaging, a minimal SaaS layout and one focused call to action.'], shots: [shot('neurotwin/landing', 'The NeuroTwin landing page: “Your AI productivity twin, built around you.” beside a glowing orb.')] },
+      { label: 'Onboarding', title: 'Personalised from the start', body: ['After signing in, people build a productivity profile, so the first dashboard they see is already shaped around them.'], shots: [shot('neurotwin/onboarding', 'NeuroTwin onboarding: the login screen, then the “Build your productivity profile” form.')] },
+      { label: 'Dashboard', title: 'Understand your performance', body: ['The dashboard brings the day’s scores, a weekly performance chart and personalised insights onto one screen.'], shots: [shot('neurotwin/dashboard', 'The NeuroTwin dashboard with summary scores, a weekly performance bar chart and personalised insights.')] },
+      { label: 'Daily rhythm', title: 'Measure, improve, repeat', body: ['Daily use is built around a loop: personalised insights, a daily check-in and a focused work session with a timer.'], shots: [shot('neurotwin/rhythm', 'Three NeuroTwin screens: personalised insights, the daily check-in and a 25-minute focus session.')] },
+      { label: 'Settings', title: 'Personalised control', body: ['Settings keep the profile, preferences and appearance in one place, so the product adapts without getting in the way.'], shots: [shot('neurotwin/settings', 'NeuroTwin settings: profile details, preferences and appearance options.')] },
+    ],
+    outcome: { title: 'Designed for better focus. Built for better habits.', body: ['The full case study, with every screen, is on Behance.'] },
   },
   {
     slug: 'logofolio',

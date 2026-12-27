@@ -10,7 +10,7 @@ import { stories, storyMeta } from './data/work';
 export type Page = PageMeta & { path: string; source?: string; updated: string; image: string; data: object[] };
 
 /** Bump a page's date when its content really changes: search engines use it to decide what to fetch again. */
-const updated: Record<string, string> = { '/': '2026-12-26', '/work/': '2026-12-26', '/archive/': '2026-12-22', '/timeline/': '2026-12-22', '/resume/': '2026-12-22' };
+const updated: Record<string, string> = { '/': '2026-12-27', '/work/': '2026-12-27', '/archive/': '2026-12-22', '/timeline/': '2026-12-22', '/resume/': '2026-12-22' };
 
 export function pages(site: string): Page[] {
   const person = {

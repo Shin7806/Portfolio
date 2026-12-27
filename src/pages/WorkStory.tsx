@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowRight, Pause, Play } from 'lucide-react';
 import SiteFrame from '../components/SiteFrame';
 import { ContactShort } from '../components/Contact';
 import { A, Arrow, External, useMeta } from '../components/Primitives';
+import Examples from '../components/Examples';
 import { Button } from '@/components/ui/button';
 import { seo } from '../data/seo';
 import { useHydrated } from '../hydrated';
@@ -72,6 +73,7 @@ export default function WorkStory() {
         <p className="hero-lead">{story.tagline}</p>
         <div className="story-actions">
           <Button nativeButton={false} render={<A href={story.link.href} target="_blank" rel="noopener noreferrer" />}>{story.link.label}<Arrow /><span className="sr-only"> (opens in a new tab)</span></Button>
+          {story.source && <Button variant="outline" nativeButton={false} render={<A href={story.source.href} target="_blank" rel="noopener noreferrer" />}>{story.source.label}<Arrow /><span className="sr-only"> (opens in a new tab)</span></Button>}
         </div>
         <dl className="story-meta">{story.meta.map(item => <div key={item.label}><dt>{item.label}</dt><dd>{item.value}</dd></div>)}</dl>
       </header>
@@ -101,9 +103,11 @@ export default function WorkStory() {
               {section.body.map(paragraph => <p key={paragraph.slice(0, 24)} className="prose">{paragraph}</p>)}
               {section.list && <ul className="scope-list">{section.list.map(item => <li key={item}>{item}</li>)}</ul>}
               {section.clip && <SideClip clip={section.clip} />}
+              {section.side && <div className="side-clip"><Figure shot={{ ...section.side, caption: undefined }} sizes="(min-width: 800px) 480px, 92vw" /><p className="side-clip-caption">{section.side.caption}</p></div>}
               {section.table && <div className="story-table-wrap"><table className="story-table"><thead><tr>{section.table.columns.map(column => <th key={column} scope="col">{column}</th>)}</tr></thead><tbody>{section.table.rows.map(([name, value]) => <tr key={name}><th scope="row">{name}</th><td>{value}</td></tr>)}</tbody></table></div>}
             </div>
           </div>
+          {section.examples && <Examples items={section.examples} />}
           {section.shots && <div className={`wrap story-shots${pair ? ' is-pair' : ''}${trio ? ' is-trio' : ''}${phones ? ' is-phones' : ''}`}>
             {section.shots.map(shot => <Figure key={shot.base} shot={shot} sizes={phones ? '(min-width: 800px) 320px, 45vw' : trio ? '(min-width: 800px) 390px, 92vw' : pair ? '(min-width: 1000px) 590px, 92vw' : '(min-width: 1300px) 1200px, 92vw'} />)}
           </div>}

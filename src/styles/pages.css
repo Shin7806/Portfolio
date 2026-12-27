@@ -47,6 +47,43 @@
 .folio .story-table td { color: var(--body); }
 .folio .story-table tbody tr:last-child > * { border-bottom: 1px solid var(--hair); }
 
+/* Example viewer: tabs across, one stage, its pictures in a row. */
+.folio .examples { margin-top: clamp(28px, 4vw, 44px); }
+.folio .example-tabs { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 3px; margin: -3px -3px 13px; }
+.folio .example-tabs button { flex: 1 0 168px; min-height: 0; display: grid; align-content: center; gap: 2px; padding: 12px 16px; border: 1px solid var(--hair); border-radius: 12px; background: transparent; text-align: left; color: var(--muted); cursor: pointer; transition: transform 150ms var(--ease); }
+.folio .example-tabs button:active { transform: scale(.98); }
+.folio .example-tabs strong { font-size: 15px; font-weight: 500; color: var(--body); }
+.folio .example-tabs span { font-size: 13px; }
+.folio .example-tabs [aria-selected='true'] { border-color: var(--control); background: var(--field); }
+.folio .example-tabs [aria-selected='true'] strong { color: var(--ink); }
+.folio .example-panel { display: grid; grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr); gap: clamp(20px, 3vw, 36px); align-items: start; }
+.folio .example-panel[hidden] { display: none; }
+.folio .example-stage { display: grid; place-items: center; aspect-ratio: 16 / 9; overflow: hidden; border: 1px solid var(--hair); border-radius: 14px; background: #100b15; }
+.folio .example-stage picture { display: contents; }
+.folio .example-stage img { width: 100%; height: 100%; min-height: 0; object-fit: contain; }
+.folio .example-stage img.is-small { width: min(420px, 60%); height: auto; max-height: 90%; border-radius: 8px; }
+.folio .example-stage iframe { width: 100%; height: 100%; border: 0; }
+.folio .example-thumbs { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin: 7px -3px 0; padding: 3px; }
+.folio .example-thumbs button { flex: 0 0 116px; padding: 0; border: 0; background: none; text-align: left; font-size: 12px; color: var(--muted); cursor: pointer; }
+.folio .example-thumbs img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; border: 1px solid var(--hair); }
+.folio .example-thumbs span { display: block; margin-top: 5px; }
+.folio .example-thumbs [aria-pressed='true'] { color: var(--ink); }
+.folio .example-thumbs [aria-pressed='true'] img { border-color: var(--ink); }
+.folio .example-tabs button:focus-visible, .folio .example-thumbs button:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; border-radius: 10px; }
+.folio .example-text h3 { font: 400 28px/1.1 var(--serif); letter-spacing: -.02em; }
+.folio .example-text > p { margin-top: 12px; font-size: 15px; line-height: 1.6; color: var(--body); }
+.folio .example-text dl { margin-top: 18px; }
+.folio .example-text dl > div { padding: 10px 0; border-top: 1px solid var(--hair); }
+.folio .example-text dt { font-size: 12px; color: var(--muted); }
+.folio .example-text dd { margin: 2px 0 0; font-size: 14px; line-height: 1.5; color: var(--ink); }
+.folio .example-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-top: 10px; font-size: 14px; }
+.folio .example-text > .example-credit { margin-top: 14px; font-size: 13px; color: var(--muted); }
+@media (max-width: 900px) {
+  .folio .example-panel { grid-template-columns: minmax(0, 1fr); }
+  .folio .example-tabs button { flex-basis: 150px; padding-block: 10px; }
+}
+@media (max-width: 640px) { .folio .example-stage.is-live { aspect-ratio: auto; height: min(68svh, 560px); } }
+
 /* Next project: one big quiet link. */
 .folio .story-next { display: grid; gap: 18px; }
 .folio .next-project { position: relative; display: grid; gap: 6px; padding: 24px clamp(20px, 3vw, 32px); border: 1px solid var(--hair); border-radius: 16px; background: linear-gradient(to bottom, color-mix(in srgb, var(--ink) 3%, var(--field)), var(--field)); transition: transform 220ms var(--ease); }
