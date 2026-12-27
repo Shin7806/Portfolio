@@ -2,21 +2,24 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://dhruvpoddar.is-a.dev/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <image:image><image:loc>https://dhruvpoddar.is-a.dev/projects/rs360-thumb-600.webp</image:loc></image:image>
     <image:image><image:loc>https://dhruvpoddar.is-a.dev/projects/rsgl-thumb-600.webp</image:loc></image:image>
     <image:image><image:loc>https://dhruvpoddar.is-a.dev/projects/linknest-thumb-600.webp</image:loc></image:image>
     <image:image><image:loc>https://dhruvpoddar.is-a.dev/projects/vesper-thumb-600.webp</image:loc></image:image>
+    <image:image><image:loc>https://dhruvpoddar.is-a.dev/projects/rittai-thumb-600.webp</image:loc></image:image>
+    <image:image><image:loc>https://dhruvpoddar.is-a.dev/projects/skillbridge-thumb-600.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://dhruvpoddar.is-a.dev/work/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <image:image><image:loc>https://dhruvpoddar.is-a.dev/projects/rs360-thumb-600.webp</image:loc></image:image>
     <image:image><image:loc>https://dhruvpoddar.is-a.dev/projects/rsgl-thumb-600.webp</image:loc></image:image>
     <image:image><image:loc>https://dhruvpoddar.is-a.dev/projects/linknest-thumb-600.webp</image:loc></image:image>
     <image:image><image:loc>https://dhruvpoddar.is-a.dev/projects/vesper-thumb-600.webp</image:loc></image:image>
-    <image:image><image:loc>https://dhruvpoddar.is-a.dev/projects/neurotwin-thumb-600.webp</image:loc></image:image>
+    <image:image><image:loc>https://dhruvpoddar.is-a.dev/projects/rittai-thumb-600.webp</image:loc></image:image>
     <image:image><image:loc>https://dhruvpoddar.is-a.dev/projects/skillbridge-thumb-600.webp</image:loc></image:image>
+    <image:image><image:loc>https://dhruvpoddar.is-a.dev/projects/neurotwin-thumb-600.webp</image:loc></image:image>
     <image:image><image:loc>https://dhruvpoddar.is-a.dev/projects/logofolio-thumb-600.webp</image:loc></image:image>
   </url>
   <url>
@@ -76,6 +79,37 @@
     <image:image><image:loc>https://dhruvpoddar.is-a.dev/work/vesper/mobile-workbench-780.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://dhruvpoddar.is-a.dev/work/rittai/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <image:image><image:loc>https://dhruvpoddar.is-a.dev/work/rittai/blueprint-views-1440.webp</image:loc></image:image>
+    <image:image><image:loc>https://dhruvpoddar.is-a.dev/work/rittai/truck-1440.webp</image:loc></image:image>
+    <image:image><image:loc>https://dhruvpoddar.is-a.dev/work/rittai/blueprint-1440.webp</image:loc></image:image>
+    <image:image><image:loc>https://dhruvpoddar.is-a.dev/work/rittai/steps-1440.webp</image:loc></image:image>
+    <image:image><image:loc>https://dhruvpoddar.is-a.dev/work/rittai/truck-apart-1440.webp</image:loc></image:image>
+    <image:image><image:loc>https://dhruvpoddar.is-a.dev/work/rittai/sizes-1440.webp</image:loc></image:image>
+    <image:image><image:loc>https://dhruvpoddar.is-a.dev/work/rittai/dojo-1440.webp</image:loc></image:image>
+    <image:image><image:loc>https://dhruvpoddar.is-a.dev/work/rittai/katanas-reference-420.webp</image:loc></image:image>
+    <image:image><image:loc>https://dhruvpoddar.is-a.dev/work/rittai/open-1440.webp</image:loc></image:image>
+    <image:image><image:loc>https://dhruvpoddar.is-a.dev/work/rittai/apart-1440.webp</image:loc></image:image>
+    <image:image><image:loc>https://dhruvpoddar.is-a.dev/work/rittai/rope-1440.webp</image:loc></image:image>
+    <image:image><image:loc>https://dhruvpoddar.is-a.dev/work/rittai/caldera-1440.webp</image:loc></image:image>
+    <image:image><image:loc>https://dhruvpoddar.is-a.dev/work/rittai/caldera-apart-1440.webp</image:loc></image:image>
+    <image:image><image:loc>https://dhruvpoddar.is-a.dev/work/rittai/caldera-crest-1280.webp</image:loc></image:image>
+    <image:image><image:loc>https://dhruvpoddar.is-a.dev/work/rittai/tsubame-1280.webp</image:loc></image:image>
+    <image:image><image:loc>https://dhruvpoddar.is-a.dev/work/rittai/tsubame-case-1280.webp</image:loc></image:image>
+    <image:image><image:loc>https://dhruvpoddar.is-a.dev/work/rittai/tsubame-materials-1280.webp</image:loc></image:image>
+    <image:image><image:loc>https://dhruvpoddar.is-a.dev/work/rittai/tsubame-flight-1280.webp</image:loc></image:image>
+    <image:image><image:loc>https://dhruvpoddar.is-a.dev/work/rittai/nao-1280.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://dhruvpoddar.is-a.dev/work/skillbridge/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://dhruvpoddar.is-a.dev/work/skillbridge/landing-1400.webp</image:loc></image:image>
+    <image:image><image:loc>https://dhruvpoddar.is-a.dev/work/skillbridge/safety-1400.webp</image:loc></image:image>
+    <image:image><image:loc>https://dhruvpoddar.is-a.dev/work/skillbridge/signup-1400.webp</image:loc></image:image>
+    <image:image><image:loc>https://dhruvpoddar.is-a.dev/work/skillbridge/login-1400.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://dhruvpoddar.is-a.dev/work/neurotwin/</loc>
     <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://dhruvpoddar.is-a.dev/projects/neurotwin-1440.webp</image:loc></image:image>
@@ -85,14 +119,6 @@
     <image:image><image:loc>https://dhruvpoddar.is-a.dev/work/neurotwin/dashboard-1400.webp</image:loc></image:image>
     <image:image><image:loc>https://dhruvpoddar.is-a.dev/work/neurotwin/rhythm-1400.webp</image:loc></image:image>
     <image:image><image:loc>https://dhruvpoddar.is-a.dev/work/neurotwin/settings-1400.webp</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://dhruvpoddar.is-a.dev/work/skillbridge/</loc>
-    <lastmod>2026-12-22</lastmod>
-    <image:image><image:loc>https://dhruvpoddar.is-a.dev/work/skillbridge/landing-1400.webp</image:loc></image:image>
-    <image:image><image:loc>https://dhruvpoddar.is-a.dev/work/skillbridge/safety-1400.webp</image:loc></image:image>
-    <image:image><image:loc>https://dhruvpoddar.is-a.dev/work/skillbridge/signup-1400.webp</image:loc></image:image>
-    <image:image><image:loc>https://dhruvpoddar.is-a.dev/work/skillbridge/login-1400.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://dhruvpoddar.is-a.dev/work/logofolio/</loc>
