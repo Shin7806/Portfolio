@@ -74,7 +74,17 @@
     & .match-controls { gap: 8px; padding: 11px 14px 14px; } & .match-controls label { grid-template-columns: 82px 1fr; gap: 8px; } & .match-swatch { padding: 14px 12px; } & .chip { width: min(36vw, 22svh); } & .match-log li { height: 56px; border-radius: 15px; }
 
     /* Résumé: the sheet keeps its own look, with less air around it. */
-    & .page > main:has(.cv-wrap) { padding-top: 66px; } & .cv-wrap { padding-bottom: 20px; } & .cv-top { margin-bottom: 12px; } & .cv-head { padding: 26px 18px 0; } & .cv-main { gap: 28px; padding: 26px 18px 30px; } & .cv-side { padding: 26px 18px 30px; }
+    & .page > main:has(.cv-wrap) { padding-top: 66px; } & .cv-wrap { padding-bottom: 20px; } & .cv-top { margin-bottom: 12px; } 
+    /* The résumé sheet: the same content, set small and close, so it reads as a page and not as a letterhead. */
+    & .cv-sheet { border-radius: 18px; font-size: 13px; line-height: 1.5; } & .cv-head { padding: 18px 16px 0; } & .cv-head-top { column-gap: 12px; margin-bottom: 12px; } & .cv-head h1 { font-size: 30px; } & .cv-mark { width: 34px; height: 34px; border-radius: 9px; } & .cv-mark svg { width: 18px; height: 18px; }
+    & .cv-role { margin-top: 5px; font-size: 14px; } & .cv-meta { flex-flow: row wrap; align-items: center; gap: 0 14px; margin-top: 6px; font-size: 12.5px; } & .cv-meta a { min-height: 30px; } & .cv-status { margin-top: 6px; padding: 4px 8px; font-size: 9px; letter-spacing: .1em; }
+    & .cv-contacts { flex-flow: row wrap; align-items: center; gap: 0 16px; padding: 7px 0 8px; } & .cv-contact { min-height: 32px; gap: 6px; font-size: 12.5px; }
+    & .cv-main { gap: 24px; padding: 20px 16px 22px; } & .cv-title { margin-bottom: 11px; letter-spacing: .12em; } & .cv-summary { font-size: 13.5px; line-height: 1.55; }
+    & .cv-roles { gap: 18px; } & .cv-role-item h3 { font-size: 15px; line-height: 1.3; } & .cv-dates { font-size: 12px; letter-spacing: 0; } & .cv-org { margin-top: 3px; font-size: 10.5px; letter-spacing: .06em; } & .cv-text { margin-top: 6px; font-size: 13px; line-height: 1.5; }
+    & .cv-points { margin-top: 7px; padding-left: 0; border-left: 0; } & .cv-points li { margin-bottom: 4px; padding-left: 16px; font-size: 13px; line-height: 1.5; }
+    & .cv-project { padding: 14px 0; } & .cv-project:first-child { padding-top: 0; } & .cv-project:last-child { padding-bottom: 0; } & .cv-kicker { font-size: 9.5px; line-height: 1.4; letter-spacing: .07em; } & .cv-project-head { margin-top: 3px; gap: 10px; } & .cv-project h3 { font-size: 19px; } & .cv-project .cv-text { margin-top: 3px; } & .cv-project .cv-points { margin-top: 6px; } & .cv-case { padding: 6px 0; font-size: 12px; } & .cv-more { margin-top: 12px; font-size: 12.5px; }
+    & .cv-certs li { padding: 3px 0; gap: 12px; font-size: 13px; line-height: 1.35; } & .cv-certs a { min-height: 32px; font-size: 10.5px; }
+    & .cv-side { gap: 18px; padding: 20px 16px 22px; } & .cv-side-title { margin-bottom: 9px; padding-bottom: 7px; letter-spacing: .12em; } & .cv-pills { gap: 5px; } & .cv-pills li { padding: 2px 7px; font-size: 11.5px; } & .cv-langs { flex-direction: row; justify-content: space-between; gap: 10px; } & .cv-langs dt { font-size: 13px; } & .cv-langs dd { margin-top: 0; font-size: 12px; } & .cv-edu + .cv-edu { margin-top: 10px; } & .cv-edu h3 { font-size: 13px; } & .cv-edu p { font-size: 12.5px; line-height: 1.5; }
   }
 }
 /* Two squares on top, the calendar under them. */
