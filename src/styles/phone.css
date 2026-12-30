@@ -16,10 +16,10 @@
     & .nav { padding: 14px 16px 0; } & .nav-mark { width: 44px; height: 44px; transition: transform 420ms var(--out), opacity 200ms; } & .nav-mark svg { width: 25px; height: 25px; }
     &[data-away] .nav-mark:not(:focus-visible) { transform: scale(.4); opacity: 0; pointer-events: none; }
     /* The menu: icons only, in one small island like the header's. Screen readers still get the names. */
-    & .nav-bar { left: 50%; right: auto; translate: -50% 0; width: min(310px, 100vw - 24px); bottom: max(10px, env(safe-area-inset-bottom)); padding: 5px; border-radius: 99px; }
+    & .nav-bar { /* No transform here: the light switch inside is placed against the screen. */ left: max(12px, 50% - 155px); right: max(12px, 50% - 155px); bottom: max(10px, env(safe-area-inset-bottom)); padding: 5px; border-radius: 99px; }
     & .nav-bar :is(a, button) { height: 44px; padding: 0; border-radius: 99px; } & .nav-glow { height: 44px; border-radius: 99px; } & :is(.nav-name, .nav-word, .foot-word) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
     & .nav-bar .icon svg { width: 21px; height: 21px; } & .nav-bar .icon { place-items: center; }
-    & .nav-bar .nav-light { top: 14px; right: 16px; width: 44px; height: 44px; border-radius: 50%; }
+    & .nav-bar .nav-light { background: var(--bar); top: 14px; right: 16px; width: 44px; height: 44px; border-radius: 50%; }
     & .footer { flex-wrap: nowrap; padding: 18px 10px calc(var(--bar-h) + 12px) 16px; font-size: 14px; font-weight: 560; } & .footer p span { display: none; } & .footer ul { flex-wrap: nowrap; gap: 0; } & .footer li:first-child { display: none; } & .footer a { justify-content: center; width: 42px; min-height: 42px; } & .footer a > svg, & .footer a > .icon { display: inline-grid; }
     & .contact { margin-bottom: calc(var(--bar-h) + 12px); } & .page:has(.contact) .footer, & main:has(.contact) ~ .footer { display: none; }
 
