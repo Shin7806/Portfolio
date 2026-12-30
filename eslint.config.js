@@ -5,7 +5,7 @@ import jsxA11y from 'eslint-plugin-jsx-a11y';
 import globals from 'globals';
 
 export default tseslint.config(
-  { ignores: ['dist', 'node_modules', 'public/theme.js'] },
+  { ignores: ['public/theme.js', 'dist', 'node_modules', 'public/theme.js'] },
   js.configs.recommended,
   ...tseslint.configs.recommended,
   {
@@ -18,7 +18,7 @@ export default tseslint.config(
     },
   },
   {
-    files: ['scripts/**/*.mjs', 'tests/**/*.mjs', '*.config.{js,ts}'],
+    files: ['scripts/**/*.{js,mjs}', 'tests/**/*.mjs', '*.config.{js,ts}'],
     // Scripts also contain functions that run inside the browser via page.evaluate.
     languageOptions: { globals: { ...globals.node, ...globals.browser } },
   },

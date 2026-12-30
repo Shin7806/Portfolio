@@ -3,14 +3,15 @@ import { prerenderToNodeStream } from 'react-dom/static';
 import { StaticRouter } from 'react-router';
 import App from './App';
 import { profile } from './data/profile';
-import { seo, siteName, type PageMeta } from './data/seo';
+import { playMeta, seo, siteName, type PageMeta } from './data/seo';
+import { toys } from './games/list';
 import { stories, storyMeta } from './data/work';
 
 /** Every indexable page. `source` is the lazy page module, whose CSS must be linked in the built HTML. */
 export type Page = PageMeta & { path: string; source?: string; updated: string; image: string; data: object[] };
 
 /** Bump a page's date when its content really changes: search engines use it to decide what to fetch again. */
-const updated: Record<string, string> = { '/': '2026-12-27', '/work/': '2026-12-27', '/archive/': '2026-12-22', '/timeline/': '2026-12-22', '/resume/': '2026-12-22' };
+const updated: Record<string, string> = { '/': '2026-12-29', '/work/': '2026-12-29', '/play/': '2026-12-29', '/posters/': '2026-12-29', '/resume/': '2026-12-29' };
 
 export function pages(site: string): Page[] {
   const person = {
@@ -34,9 +35,10 @@ export function pages(site: string): Page[] {
         { '@type': 'CreativeWork', name: story.title, headline: `${story.title}: ${story.kind}`, description: story.tagline, url: site + path, image: site + image, author, creator: author, dateModified: story.updated, sameAs: story.link.href },
         crumbs(['Work', '/work/'], [story.title, path])], image, story.updated);
     }),
-    page('/archive/', seo.archive, 'src/pages/ArchivePage.tsx', [website, person, { ...base('CollectionPage', '/archive/', seo.archive), author }, crumbs(['Archive', '/archive/'])]),
-    page('/timeline/', seo.timeline, 'src/pages/TimelinePage.tsx', [website, person, { ...base('WebPage', '/timeline/', seo.timeline), author }, crumbs(['Timeline', '/timeline/'])]),
-    page('/resume/', seo.resume, 'src/resume/ResumeRoute.tsx', [website, person, { ...base('ProfilePage', '/resume/', seo.resume), mainEntity: author }, crumbs(['Résumé', '/resume/'])]),
+    page('/play/', seo.play, 'src/pages/PlayIndex.tsx', [website, person, { ...base('CollectionPage', '/play/', seo.play), author }, crumbs(['Playground', '/play/'])]),
+    ...toys.map(toy => page(`/play/${toy.id}/`, playMeta(toy), 'src/pages/PlayGame.tsx', [website, person, { ...base('WebPage', `/play/${toy.id}/`, playMeta(toy)), author }, crumbs(['Playground', '/play/'], [toy.name, `/play/${toy.id}/`])], '/og-image.png', updated['/play/'])),
+    page('/posters/', seo.posters, 'src/pages/PostersPage.tsx', [website, person, { ...base('CollectionPage', '/posters/', seo.posters), author }, crumbs(['Posters', '/posters/'])]),
+    page('/resume/', seo.resume, 'src/pages/ResumePage.tsx', [website, person, { ...base('ProfilePage', '/resume/', seo.resume), mainEntity: author }, crumbs(['Résumé', '/resume/'])]),
   ];
 }
 export const missing = seo.missing;

@@ -55,6 +55,12 @@ const entries = await Promise.all(all.map(async page => {
 }));
 fs.writeFileSync(`${out}/sitemap.xml`, `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${entries.join('\n')}\n</urlset>\n`);
 
+// Addresses of the older site that search engines still know. GitHub Pages has no redirect rules, so each gets a page that forwards.
+for (const [from, to] of [['archive', '/posters/'], ['timeline', '/#years']]) {
+  fs.mkdirSync(`${out}/${from}`, { recursive: true });
+  fs.writeFileSync(`${out}/${from}/index.html`, `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Moved</title><link rel="canonical" href="${site}${to.split('#')[0]}"><meta http-equiv="refresh" content="0; url=${to}"></head><body><a href="${to}">This page has moved</a></body></html>\n`);
+}
+
 // Unknown addresses: the app draws its own "not here" page, and search engines are told not to keep it.
 fs.writeFileSync(`${out}/404.html`, shell
   .replace(/<title>[^<]*<\/title>/, `<title>${attr(missing.title)}</title>`)

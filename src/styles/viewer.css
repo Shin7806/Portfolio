@@ -1,0 +1,14 @@
+/* A poster opened over the page it was clicked on */
+.viewer { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #0B0C0E; color: #F4F5F6; --fg: #F4F5F6; --card: #1E2024; --line: rgb(255 255 255 / 16%); }
+.viewer:focus, .viewer-strip:focus { outline: none; } .viewer-in { display: grid; grid-template-rows: minmax(0, 1fr) auto; height: 100%; }
+/* Each slide is as wide as its picture, so the next one starts right after it. The empty ends let the first and last reach the middle. */
+.viewer-strip { --room: calc(100dvh - 150px); position: relative; display: flex; align-items: center; gap: 4px; overflow-x: auto; overscroll-behavior: contain; scroll-snap-type: x mandatory; scrollbar-width: none; } .viewer-strip::-webkit-scrollbar { display: none; } .viewer-strip::before, .viewer-strip::after { content: ''; flex: 0 0 50vw; }
+.viewer-strip[data-many] { cursor: grab; } .viewer-strip[data-held] { cursor: grabbing; scroll-snap-type: none; }
+.viewer-strip li { flex: none; width: min(100vw - 48px, var(--room) * var(--r)); scroll-snap-align: center; opacity: calc(.3 + var(--near) * .7); user-select: none; } .viewer-strip[data-many] li { width: min(80vw, var(--room) * var(--r)); } .viewer-strip li:not([data-now]) { cursor: pointer; } .viewer-strip li:not([data-now]):hover { opacity: calc(.5 + var(--near) * .5); }
+.viewer-strip picture { display: contents; } .viewer-strip img { width: 100%; height: auto; aspect-ratio: var(--r); border-radius: 12px; background-size: 100% 100%; }
+.viewer-close { position: absolute; z-index: 2; right: calc(var(--edge) - 6px); top: 20px; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: #1E2024; box-shadow: inset 0 0 0 1.5px var(--line); transition: background-color 200ms, color 200ms, transform 300ms var(--out); } .viewer-close:hover { background: #F4F5F6; color: #111214; transform: rotate(90deg); }
+.viewer-keys [aria-disabled] { opacity: .35; }
+.viewer-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px 30px; padding: 16px var(--edge) max(20px, env(safe-area-inset-bottom)); border-top: 1px solid var(--line); }
+.viewer-bar h2 { font: 620 1.25rem/1.25 var(--display); }
+.viewer-keys { display: flex; align-items: center; gap: 8px; } .viewer-keys > span { margin-right: 12px; font-weight: 550; }
+@media (max-width: 760px) { .viewer-strip { --room: calc(100dvh - 260px); } .viewer-strip li { width: min(100vw - 24px, var(--room) * var(--r)); } .viewer-strip[data-many] li { width: min(84vw, var(--room) * var(--r)); } .viewer-close { right: 14px; top: 14px; } }

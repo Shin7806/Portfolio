@@ -1,0 +1,14 @@
+/* The first screen of the Work and Playground pages. */
+.is-stage > main { padding-top: var(--inset); }
+/* As much space under the words as above them, so the page itself starts soon after. */
+.stage { --air: clamp(100px, 14svh, 130px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: stretch; gap: 40px; padding-block: var(--air) calc(var(--air) + 4px); } .stage-text { display: grid; gap: 14px; justify-items: start; } .stage-text .row { margin-top: 8px; }
+.stage h1 { font: 780 clamp(2.9rem, 6vw, 5.8rem)/.92 var(--display); letter-spacing: -.055em; margin-left: -.05em; } .stage .lead { max-width: 25em; font-weight: 540; }
+
+
+/* One still card beside the title (ui/Preview.tsx), as tall as the words next to it. */
+.preview { position: relative; justify-self: end; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 22px; width: min(100%, 560px); min-height: 164px; padding: 8px; border-radius: 30px; background: #111214; color: #F4F5F6; text-decoration: none; transition: transform 420ms var(--out); } .preview:hover { transform: translateY(-4px); }
+.preview-show { position: relative; min-width: 0; border-radius: 22px; overflow: hidden; animation: preview-in 340ms ease both; } .preview-show > * { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; } .preview-text { display: grid; align-content: center; gap: 6px; padding: 8px 54px 8px 0; animation: preview-in 340ms ease both; } @keyframes preview-in { from { opacity: 0; } }
+.preview small { font-size: .9rem; font-weight: 600; color: #AEB3BB; } .preview strong { font: 760 clamp(1.5rem, 2.1vw, 2.1rem)/1 var(--display); letter-spacing: -.045em; } .preview-text > span { font-size: .97rem; line-height: 1.35; color: #D6D9DE; } .preview > .icon { position: absolute; right: 20px; bottom: 20px; transition: transform 300ms var(--out); } .preview:hover > .icon { transform: translateX(5px); }
+
+@media (max-width: 1000px) { .stage { grid-template-columns: minmax(0, 1fr); row-gap: 30px; } .preview { justify-self: stretch; } }
+@media (max-width: 760px) { .stage { --air: 92px; padding-bottom: calc(var(--within) * .6); } .stage h1 { font-size: 13.5vw; } .preview { width: auto; margin-inline: calc(var(--within) * -.45); min-height: 128px; gap: 14px; border-radius: 26px; } .preview { grid-template-columns: minmax(0, .72fr) minmax(0, 1fr); } .preview-show { border-radius: 19px; } .preview-text { padding-right: 34px; } .preview > .icon { right: 15px; bottom: 15px; } }

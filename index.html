@@ -2,32 +2,43 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>Dhruv Poddar — Product Designer in Bengaluru</title>
-    <meta name="description" content="Dhruv Poddar is a product designer in Bengaluru who designs and builds interfaces end to end: RS360, NeuroTwin, SkillBridge and LogoFolio." />
+    <meta name="description" content="Dhruv Poddar is a product designer and developer in Bengaluru who designs and builds products end to end." />
     <meta name="author" content="Dhruv Poddar" />
-    <meta name="theme-color" content="#F5F2ED" />
-    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#FFD21F" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Dhruv Poddar" />
     <meta property="og:title" content="Dhruv Poddar — Product Designer" />
-    <meta property="og:description" content="I design and build digital products end to end, from first research and design systems to polished interfaces and the code that ships them." />
+    <meta property="og:description" content="I design products and write the code that ships them." />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Dhruv Poddar, product designer in Bengaluru, with the pixel lettering “Let’s build”." />
+    <meta property="og:image:alt" content="Dhruv Poddar, product designer in Bengaluru." />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Dhruv Poddar — Product Designer" />
-    <meta name="twitter:description" content="I design and build digital products end to end, from first research and design systems to polished interfaces and the code that ships them." />
+    <meta name="twitter:description" content="I design products and write the code that ships them." />
     <link rel="icon" type="image/svg+xml" href="/logo.svg" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="preconnect" href="https://res.cloudinary.com" />
     <script src="/theme.js"></script>
-    <noscript><style>[style*="opacity:0"]{opacity:1!important;transform:none!important}</style></noscript>
+    <!-- The loading screen (src/lib/load.ts). Styled here so it is ready before the site's own styles. -->
+    <style>
+      #load { display: none; }
+      [data-loading] { overflow: hidden; }
+      [data-loading] #load { --p: .12; position: fixed; z-index: 2147483000; inset: 0; display: grid; place-items: center; background: var(--load, #FFD21F); color: var(--load-on, #111214); will-change: transform; }
+      #load div { position: relative; width: 56px; height: 190px; transform: translateY(34px); }
+      #load i { position: absolute; inset: 0; border-radius: 10px; background: var(--s); transform-origin: 50% 90%; transform: rotate(calc((var(--n) - 3.5) * 15deg * var(--p))); transition: transform .7s cubic-bezier(.2, 1.1, .3, 1); box-shadow: 0 3px 12px rgb(17 18 20 / 22%); }
+      #load i:last-child { background: #111214; display: grid; place-items: end center; padding-bottom: 12px; }
+      #load i:last-child::after { content: ''; width: 13px; height: 13px; border-radius: 50%; background: #fff; }
+      [data-loading='out'] #load { pointer-events: none; animation: load-out .7s cubic-bezier(.7, 0, .15, 1) forwards; }
+      [data-loading='out'] #load div { transform: translateY(60px) scale(.94); transition: transform .5s cubic-bezier(.4, 0, 1, 1); }
+      @keyframes load-out { from { clip-path: inset(0 0 0 0 round 0); } to { clip-path: inset(0 0 100% 0 round 0 0 48px 48px); } }
+      @media (prefers-reduced-motion: reduce) { #load i { transition: none; } [data-loading='out'] #load { pointer-events: none; animation: none; display: none; } }
+    </style>
   </head>
   <body>
+    <div id="load" aria-hidden="true"><div><i style="--n:7;--s:#C3AEF2"></i><i style="--n:6;--s:#4F3FE0"></i><i style="--n:5;--s:#FFD43B"></i><i style="--n:4;--s:#FF6348"></i><i style="--n:3;--s:#1B2A57"></i><i style="--n:2;--s:#F6A81C"></i><i style="--n:1;--s:#56321F"></i><i style="--n:0"></i></div></div>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

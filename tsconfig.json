@@ -17,7 +17,7 @@
     "esModuleInterop": true,
     "resolveJsonModule": true,
     "types": [
-      "node"
+      "node", "vite/client"
     ],
     "baseUrl": ".",
     "paths": {

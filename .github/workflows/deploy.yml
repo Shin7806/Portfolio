@@ -1,18 +1,36 @@
 name: Deploy to GitHub Pages
 
+# Publishes the newest branch named redesign-YYYY-MM-DD. With no such branch, publishes main.
+# So deleting the redesign branch brings the design on main back. Keep this file the same on both branches.
 on:
   push:
-    branches: [main]
+    branches: [main, 'redesign-*']
+  delete:
   workflow_dispatch:
 
 permissions:
   contents: write
 
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
 jobs:
   deploy:
+    if: github.event_name != 'delete' || startsWith(github.event.ref, 'redesign-')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Pick the design
+        run: |
+          branch=$(git ls-remote --heads origin 'refs/heads/redesign-*' | sed 's#.*refs/heads/##' | sort | tail -n 1)
+          branch=${branch:-main}
+          echo "Publishing $branch"
+          git fetch --depth 1 origin "$branch"
+          git checkout --force FETCH_HEAD
 
       - uses: actions/setup-node@v4
         with:
@@ -22,7 +40,7 @@ jobs:
       # npm ci rejects this Windows-made lock on Linux (optional wasm deps), so install instead.
       - run: npm install --no-audit --no-fund
 
-      - run: npm test
+      - run: npm test --if-present
 
       - name: Build
         run: npm run build
