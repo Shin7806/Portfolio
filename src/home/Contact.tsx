@@ -43,7 +43,7 @@ export function Contact() {
   const time = useTime('Asia/Kolkata'), awake = time && time.h >= 9 && time.h < 23;
   return <section id="contact" className="panel contact" data-mark="Contact" aria-labelledby="contact-title" tabIndex={-1}><Flow />
     <div className="contact-in">
-      <div className="contact-text"><Breathe as="h2" id="contact-title" text="Let’s build something" /><p>{profile.fullTime}, and for select freelance work. {time ? `It is ${time.text} in Bengaluru, so ${awake ? 'I am probably at my desk' : 'I am probably asleep'}.` : ''}</p><div className="row"><KeyLink to={`mailto:${profile.email}?subject=${encodeURIComponent('Let’s build something')}`} tone="ink" size="lg" icon="mail">Start a project</KeyLink></div></div>
+      <div className="contact-text"><Breathe as="h2" id="contact-title" text="Let’s build something" /><p>{profile.openTo}. {time ? `It is ${time.text} in Bengaluru, so ${awake ? 'I am probably at my desk' : 'I am probably asleep'}.` : ''}</p><div className="row"><KeyLink to={`mailto:${profile.email}?subject=${encodeURIComponent('Let’s build something')}`} tone="ink" size="lg" icon="mail">Start a project</KeyLink></div></div>
       <Card />
     </div>
   </section>;

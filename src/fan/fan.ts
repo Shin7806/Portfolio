@@ -103,8 +103,9 @@ export class Fan {
     if (this.inside && away < 0.4) this.point(Math.max(-1, this.hit()));
     this.lean.x = damp(this.lean.x, this.still ? 0 : this.pointer.x < 2 ? this.pointer.x : 0, 3, dt); this.lean.y = damp(this.lean.y, this.still ? 0 : this.pointer.y < 2 ? this.pointer.y : 0, 3, dt);
     const view = 2 * 14 * Math.tan(THREE.MathUtils.degToRad(13)), wide = view * this.camera.aspect, spread = this.tall ? 1.5 : 1.95, from = this.tall ? 0.78 : 0.98, tablet = this.tall ? THREE.MathUtils.clamp((this.camera.aspect - 0.56) / 0.12, 0, 1) : 0; // An upright tablet: smaller and lower, so the name above stays clear.
-    this.book.scale.setScalar(this.tall ? Math.min(wide / 6.6, view / 11) * (1 - tablet * 0.15) : Math.min(wide / 9.6, view / 6.9));
-    this.book.position.set(this.tall ? wide * 0.02 : wide * 0.165, (this.tall ? -view * (0.13 + tablet * 0.078) : -view * 0.41) + away * view * 0.12, 0);
+    const short = this.canvas.clientWidth < 761 && this.canvas.clientHeight < 700 ? 1 : 0; // A short phone: smaller and higher, so the text below stays clear.
+    this.book.scale.setScalar(this.tall ? Math.min(wide / 6.6, view / 11) * (1 - tablet * 0.15) * (1 - short * 0.13) : Math.min(wide / 9.6, view / 6.9));
+    this.book.position.set(this.tall ? wide * 0.02 : wide * 0.165, (this.tall ? -view * (0.13 + tablet * 0.078 - short * 0.058) : -view * 0.41) + away * view * 0.12, 0);
     this.book.rotation.set(-0.2 - this.lean.y * 0.06, -0.14 + this.lean.x * 0.1, 0);
     this.strips.forEach((item, i) => {
       const t = i / (N - 1); item.lift = damp(item.lift, this.hover === i - 1 && this.hover >= 0 ? 1 : 0, 9, dt);

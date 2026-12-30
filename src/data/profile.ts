@@ -1,10 +1,10 @@
 export const profile = {
   name: 'Dhruv Poddar', role: 'Product Designer', location: 'Bengaluru, India', email: 'dhruvp0629@gmail.com',
   introduction: 'Product Designer exploring the intersection of interfaces, systems, and creative development. Building digital experiences that feel purposeful and responsive.',
-  availability: 'Available for select work',
+  availability: 'Open to roles and select projects',
   roles: 'Product Designer · UI/UX Designer · Creative Developer',
   snapshot: 'A static snapshot of dynamic interests. Updated periodically as things change.',
-  fullTime: 'Available for full-time roles',
+  openTo: 'Open to full-time roles and select projects',
 };
 
 // Intrinsic dimensions verified in the source audit; media is never cropped.
