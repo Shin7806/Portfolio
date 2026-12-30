@@ -1,0 +1,1 @@
+import{r as e,t}from"./Icon-BpIqEsRj.js";import{t as n}from"./jsx-runtime-LKYXHABd.js";var r=n();function i({to:n,label:i=`Back`}){return(0,r.jsxs)(e,{to:n,className:`back`,"data-back":!0,children:[(0,r.jsx)(t,{name:`left`,size:19}),(0,r.jsx)(`span`,{children:i})]})}export{i as t};

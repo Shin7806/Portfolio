@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Pop-up Panic: play it in your browser — Dhruv Poddar</title>
+    <meta name="description" content="Pop-up Panic. Close windows faster than they open. A small browser game by Dhruv Poddar." />
+    <meta name="author" content="Dhruv Poddar" />
+    <meta name="theme-color" content="#FFD21F" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Dhruv Poddar" />
+    <meta property="og:title" content="Pop-up Panic: play it in your browser — Dhruv Poddar" />
+    <meta property="og:description" content="Pop-up Panic. Close windows faster than they open. A small browser game by Dhruv Poddar." />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Dhruv Poddar, product designer in Bengaluru." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Pop-up Panic: play it in your browser — Dhruv Poddar" />
+    <meta name="twitter:description" content="Pop-up Panic. Close windows faster than they open. A small browser game by Dhruv Poddar." />
+    <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <script src="/theme.js"></script>
+    <!-- The loading screen (src/lib/load.ts). Styled here so it is ready before the site's own styles. -->
+    <style>#load{display:none}[data-loading]{overflow:hidden}[data-loading] #load{--p:.12;z-index:2147483000;background:var(--load,#ffd21f);color:var(--load-on,#111214);will-change:transform;place-items:center;display:grid;position:fixed;inset:0}#load div{width:56px;height:190px;position:relative;transform:translateY(34px)}#load i{background:var(--s);transform-origin:50% 90%;transform:rotate(calc((var(--n) - 3.5) * 15deg * var(--p)));border-radius:10px;transition:transform .7s cubic-bezier(.2,1.1,.3,1);position:absolute;inset:0;box-shadow:0 3px 12px #11121438}#load i:last-child{background:#111214;place-items:end center;padding-bottom:12px;display:grid}#load i:last-child:after{content:"";background:#fff;border-radius:50%;width:13px;height:13px}[data-loading=out] #load{pointer-events:none;animation:.7s cubic-bezier(.7,0,.15,1) forwards load-out}[data-loading=out] #load div{transition:transform .5s cubic-bezier(.4,0,1,1);transform:translateY(60px)scale(.94)}@keyframes load-out{0%{clip-path:inset(0)}to{clip-path:inset(0 0 100% round 0 0 48px 48px)}}@media (prefers-reduced-motion:reduce){#load i{transition:none}[data-loading=out] #load{pointer-events:none;animation:none;display:none}}</style>
+    <script type="module" crossorigin src="/assets/index-C1L0Ggk7.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-XKyaHtl9.js">
+    <link rel="modulepreload" crossorigin href="/assets/react-BDur5s0O.js">
+    <link rel="modulepreload" crossorigin href="/assets/dist-DKwSi59k.js">
+    <link rel="modulepreload" crossorigin href="/assets/jsx-runtime-LKYXHABd.js">
+    <link rel="modulepreload" crossorigin href="/assets/Icon-BpIqEsRj.js">
+    <link rel="modulepreload" crossorigin href="/assets/store-DJtrHZUV.js">
+    <link rel="modulepreload" crossorigin href="/assets/move-BbaL-RkK.js">
+    <link rel="modulepreload" crossorigin href="/assets/sound-D3mCBJ0G.js">
+    <link rel="modulepreload" crossorigin href="/assets/profile-ySPt7leG.js">
+    <link rel="modulepreload" crossorigin href="/assets/data-DLB9wxMz.js">
+    <link rel="modulepreload" crossorigin href="/assets/content-DLj31BPn.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-DdX1Q0Ce.css">
+    <link rel="canonical" href="https://dhruvpoddar.is-a.dev/play/popups/" />
+    <meta property="og:url" content="https://dhruvpoddar.is-a.dev/play/popups/" />
+    <meta property="og:image" content="https://dhruvpoddar.is-a.dev/og-image.png" />
+    <meta name="twitter:image" content="https://dhruvpoddar.is-a.dev/og-image.png" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="stylesheet" crossorigin href="/assets/games-B6fFTIQI.css">
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://dhruvpoddar.is-a.dev/#website","name":"Dhruv Poddar","url":"https://dhruvpoddar.is-a.dev/","inLanguage":"en","publisher":{"@id":"https://dhruvpoddar.is-a.dev/#person"}},{"@type":"Person","@id":"https://dhruvpoddar.is-a.dev/#person","name":"Dhruv Poddar","url":"https://dhruvpoddar.is-a.dev/","jobTitle":"Product Designer","email":"mailto:dhruvp0629@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Bengaluru","addressCountry":"IN"},"knowsAbout":["Product design","UX design","Interface design","Design systems","3D modelling","Brand identity","Front-end development"],"sameAs":["https://www.linkedin.com/in/dhruvpoddar/","https://github.com/Shin7806","https://www.behance.net/shinchangfx","https://www.instagram.com/_shinchan_op/"]},{"@type":"WebPage","@id":"https://dhruvpoddar.is-a.dev/play/popups/#page","url":"https://dhruvpoddar.is-a.dev/play/popups/","name":"Pop-up Panic: play it in your browser — Dhruv Poddar","description":"Pop-up Panic. Close windows faster than they open. A small browser game by Dhruv Poddar.","inLanguage":"en","isPartOf":{"@id":"https://dhruvpoddar.is-a.dev/#website"},"author":{"@id":"https://dhruvpoddar.is-a.dev/#person"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://dhruvpoddar.is-a.dev/"},{"@type":"ListItem","position":2,"name":"Playground","item":"https://dhruvpoddar.is-a.dev/play/"},{"@type":"ListItem","position":3,"name":"Pop-up Panic","item":"https://dhruvpoddar.is-a.dev/play/popups/"}]}]}</script>
+  </head>
+  <body>
+    <div id="load" aria-hidden="true"><div><i style="--n:7;--s:#C3AEF2"></i><i style="--n:6;--s:#4F3FE0"></i><i style="--n:5;--s:#FFD43B"></i><i style="--n:4;--s:#FF6348"></i><i style="--n:3;--s:#1B2A57"></i><i style="--n:2;--s:#F6A81C"></i><i style="--n:1;--s:#56321F"></i><i style="--n:0"></i></div></div>
+    <div id="root"><!--$--><header class="nav"><a class="nav-mark" aria-label="Dhruv Poddar, home" data-tip="Home" href="/" data-discover="true"><svg width="30" height="30" viewBox="0 0 180 180" aria-hidden="true"><path d="M92.3719 69.6531L115.701 111.89L93.2872 117.895L92.3719 69.6531Z" fill="currentColor"></path><path d="M32.7445 162.254L107.838 98.4091L125.582 129.143L32.7445 162.254Z" fill="currentColor"></path><path d="M90.1993 108.66L66.8708 66.4229L89.2841 60.4172L90.1993 108.66Z" fill="currentColor"></path><path d="M150.551 17.7445L75.458 81.5894L57.7135 50.855L150.551 17.7445Z" fill="currentColor"></path><path d="M68.4309 128.298L57.3724 138.138C57.3724 138.138 38.6292 128.298 32.3502 100.089C29.6134 87.7939 31.9722 75.8165 35.9114 65.1328C40.7255 52.0765 54.1253 41.169 56.1541 39.7357C73.3979 27.5526 91.8599 28.6772 91.8599 28.6772C91.8599 28.6772 72.4607 28.9583 58.497 41.9849C54.3456 45.8577 48.983 50.9963 44.627 61.5716C38.2833 76.9726 40.122 88.843 43.0338 97.8398C50.3437 120.425 68.4309 128.298 68.4309 128.298Z" fill="currentColor"></path><path d="M115.294 51.0753L126.352 41.2351C126.352 41.2351 145.095 51.0753 151.374 79.2839C154.111 91.5791 151.752 103.556 147.813 114.24C142.999 127.296 129.599 138.204 127.571 139.637C110.327 151.82 91.8647 150.696 91.8647 150.696C91.8647 150.696 111.264 150.415 125.228 137.388C129.379 133.515 134.742 128.377 139.098 117.801C145.441 102.4 143.603 90.5299 140.691 81.5331C133.381 58.9475 115.294 51.0753 115.294 51.0753Z" fill="currentColor"></path></svg></a><div class="nav-bar"><nav aria-label="Main"><span class="nav-glow" aria-hidden="true"></span><a class="" href="/work/" data-discover="true"><span class="icon" style="width:20px;height:20px" aria-hidden="true"><!-- @license lucide-static v1.96.0 - ISC -->
+<svg
+  class="lucide lucide-briefcase"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+  <rect width="20" height="14" x="2" y="6" rx="2" />
+</svg>
+</span>Work</a><a class="" href="/resume/" data-discover="true"><span class="icon" style="width:20px;height:20px" aria-hidden="true"><!-- @license lucide-static v1.96.0 - ISC -->
+<svg
+  class="lucide lucide-file-text"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
+  <path d="M14 2v5a1 1 0 0 0 1 1h5" />
+  <path d="M10 9H8" />
+  <path d="M16 13H8" />
+  <path d="M16 17H8" />
+</svg>
+</span>Résumé</a><a aria-current="page" class="active" href="/play/" data-discover="true"><span class="icon" style="width:20px;height:20px" aria-hidden="true"><!-- @license lucide-static v1.96.0 - ISC -->
+<svg
+  class="lucide lucide-mouse-pointer-click"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M14 4.1 12 6" />
+  <path d="m5.1 8-2.9-.8" />
+  <path d="m6 12-1.9 2" />
+  <path d="M7.2 2.2 8 5.1" />
+  <path d="M9.037 9.69a.498.498 0 0 1 .653-.653l11 4.5a.5.5 0 0 1-.074.949l-4.349 1.041a1 1 0 0 0-.74.739l-1.04 4.35a.5.5 0 0 1-.95.074z" />
+</svg>
+</span>Playground</a></nav><div class="nav-tools"><button type="button" class="nav-music" aria-label="Play music: Site Visit" data-tip="Play music"><span class="icon" style="width:19px;height:19px" aria-hidden="true"><!-- @license lucide-static v1.96.0 - ISC -->
+<svg
+  class="lucide lucide-play"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" />
+</svg>
+</span><span class="nav-word">Music</span></button><button type="button" class="nav-light" aria-label="Light or dark" data-tip="Light or dark"><span class="icon" style="width:20px;height:20px" aria-hidden="true"><!-- @license lucide-static v1.96.0 - ISC -->
+<svg
+  class="lucide lucide-sun"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="12" cy="12" r="4" />
+  <path d="M12 2v2" />
+  <path d="M12 20v2" />
+  <path d="m4.93 4.93 1.41 1.41" />
+  <path d="m17.66 17.66 1.41 1.41" />
+  <path d="M2 12h2" />
+  <path d="M20 12h2" />
+  <path d="m6.34 17.66-1.41 1.41" />
+  <path d="m19.07 4.93-1.41 1.41" />
+</svg>
+</span><span class="icon" style="width:20px;height:20px" aria-hidden="true"><!-- @license lucide-static v1.96.0 - ISC -->
+<svg
+  class="lucide lucide-moon"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" />
+</svg>
+</span></button><button type="button" class="nav-widgets" aria-label="Widgets" data-tip="Widgets" aria-haspopup="dialog"><span class="icon" style="width:20px;height:20px" aria-hidden="true"><!-- @license lucide-static v1.96.0 - ISC -->
+<svg
+  class="lucide lucide-blocks"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M10 22V7a1 1 0 0 0-1-1H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5a1 1 0 0 0-1-1H2" />
+  <rect x="14" y="2" width="8" height="8" rx="1" />
+</svg>
+</span><span class="nav-word">Widgets</span></button></div></div></header><div class="page  "><main id="main"><section class="wrap game" data-toy="popups"><header class="game-head"><a class="back" data-back="true" href="/play/" data-discover="true"><span class="icon" style="width:19px;height:19px" aria-hidden="true"><!-- @license lucide-static v1.96.0 - ISC -->
+<svg
+  class="lucide lucide-arrow-left"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m12 19-7-7 7-7" />
+  <path d="M19 12H5" />
+</svg>
+</span><span>Back</span></a><div><h1 class="mid">Pop-up Panic</h1><p>Close windows faster than they open.</p></div><a class="text-link game-next" href="/play/match/" data-discover="true">Next: <!-- -->Eyedropper</a></header><div class="cabinet" data-state="ready" data-game="popups"><div class="cabinet-score" aria-live="off"><p><span>Score</span><strong>0</strong></p><p><span>Best</span><strong>0</strong></p></div><div class="cabinet-field"><div class="cabinet-card glass"><p>Hit the real close button. Some of them lie. Ten open windows and it crashes.<!-- --> <!-- -->Target: 35.</p><p class="cabinet-keys"><span class="icon" style="width:24px;height:24px" aria-hidden="true"><!-- @license lucide-static v1.96.0 - ISC -->
+<svg
+  class="lucide lucide-mouse-pointer-click"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M14 4.1 12 6" />
+  <path d="m5.1 8-2.9-.8" />
+  <path d="m6 12-1.9 2" />
+  <path d="M7.2 2.2 8 5.1" />
+  <path d="M9.037 9.69a.498.498 0 0 1 .653-.653l11 4.5a.5.5 0 0 1-.074.949l-4.349 1.041a1 1 0 0 0-.74.739l-1.04 4.35a.5.5 0 0 1-.95.074z" />
+</svg>
+</span><span class="fine">Mouse or touch</span><span class="coarse">Tap the close buttons</span></p><button type="button" class="key key-pop key-lg"><span class="key-face">Start</span></button></div></div></div></section></main><footer class="footer"><p>Dhruv Poddar, <!-- -->Bengaluru, India</p><ul><li><a href="/posters/" data-discover="true">Posters</a></li><li><a href="https://www.linkedin.com/in/dhruvpoddar/" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a></li><li><a href="https://github.com/Shin7806" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> (opens in a new tab)</span></a></li><li><a href="https://www.behance.net/shinchangfx" target="_blank" rel="noopener noreferrer">Behance<span class="sr-only"> (opens in a new tab)</span></a></li><li><a href="https://www.instagram.com/_shinchan_op/" target="_blank" rel="noopener noreferrer">Instagram<span class="sr-only"> (opens in a new tab)</span></a></li></ul></footer></div><i class="wave-a" aria-hidden="true"></i><i class="wave-b" aria-hidden="true"></i><div class="scroller" aria-hidden="true" hidden=""><div class="scroller-track"><div class="scroller-fill"><i></i></div><i class="scroller-head"></i></div><div class="scroller-names"></div></div><!--/$--><section aria-label="Notifications alt+T" tabindex="-1" aria-live="polite" aria-relevant="additions text" aria-atomic="false" data-react-aria-top-layer="true"></section><div class="pointer" popover="manual" aria-hidden="true"><canvas></canvas><span class="tip"></span><div class="cursor" data-mode="dot"><i class="cursor-ring"></i><i class="cursor-dot"></i><b class="cursor-disc"><span></span></b><i class="cursor-drag"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"></path></svg><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"></path></svg></i></div></div></div>
+  </body>
+</html>
