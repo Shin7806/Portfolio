@@ -223,7 +223,7 @@ export const events = [
   {
     "year": "2021",
     "title": "First Client Work",
-    "body": "Started freelancing. Designed brand identities, marketing materials, and social content for startups and local businesses.",
+    "body": "Started taking on clients. Designed brand identities, marketing materials, and social content for startups and local businesses.",
     "type": "milestone"
   },
   {
