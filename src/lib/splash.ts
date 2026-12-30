@@ -25,6 +25,19 @@ function sweep() {
   };
 }
 
+/** A phone gets the same liquid as two ready-made shapes that only slide. The graphics chip moves them by itself, so a page still busy starting up cannot make them stutter. The second shape covers the whole screen for a moment, and the views change places behind it. */
+export const slides = () => matchMedia('(max-width: 760px)').matches;
+const TALL = 1.6, SLIDE = 650, AFTER = 80;
+export function slide(down: boolean) {
+  const w = innerWidth, h = innerHeight, n = 36, root = document.documentElement, from = down ? -h * TALL : h, to = down ? h : -h * TALL;
+  ['a', 'b'].forEach(band => {
+    const a = Math.random() * 6.28, edge = (base: number, side: number, lean: number) => Array.from({ length: n + 1 }, (_, i): Point => { const x = i / n; return [x * w, base + side * h * (0.075 + 0.05 * Math.sin(x * 5.4 + a + lean) + 0.024 * Math.sin(x * 11.8 - a + lean))]; });
+    root.style.setProperty(`--shape-${band}`, outline([...edge(0, 1, 0), ...edge(h * TALL, -1, 2).reverse()]));
+    root.animate({ transform: [`translateY(${from}px)`, `translateY(${to}px)`] }, { duration: SLIDE, delay: band === 'a' ? 0 : AFTER, fill: 'both', easing: 'cubic-bezier(.5, .08, .5, .92)', pseudoElement: `::view-transition-group(wave-${band})` });
+  });
+  const half = (AFTER + SLIDE / 2) / (AFTER + SLIDE); root.animate([{ opacity: 0 }, { opacity: 0, offset: half }, { opacity: 1, offset: half }, { opacity: 1 }], { duration: AFTER + SLIDE, fill: 'both', pseudoElement: '::view-transition-new(root)' });
+}
+
 /** Runs the shape over the view change that has just begun. `lead` is how far the colours run ahead, as a share of the whole. */
 export function splash(kind: 'rise' | 'fall' | 'sweep', length: number, lead: number) {
   const bands = kind === 'sweep' ? 1 : 2, front = kind === 'sweep' ? sweep() : wave(kind === 'fall'), total = 1 + lead * bands, at = (step: number, behind: number) => front(clamp(step / STEPS * total - behind * lead));

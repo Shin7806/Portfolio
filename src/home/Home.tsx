@@ -9,6 +9,7 @@ import { seo } from '../data/seo';
 import { get, inkOf, useSaved } from '../state/store';
 import { Flow } from '../ui/Flow';
 import { arrived } from '../lib/load';
+import { still } from '../lib/move';
 import { Breathe } from '../ui/Breathe';
 import { Settle } from '../ui/Settle';
 import { useTime } from '../widgets/parts';
@@ -29,7 +30,7 @@ function Hero() {
   const canvas = useRef<HTMLCanvasElement>(null), fan = useRef<Fan | null>(null), links = useRef<HTMLElement>(null), saved = useSaved(), [mode, setMode] = useState<'wait' | 'live' | 'plain'>('wait');
   useEffect(() => {
     let dead = false, was = -1; const node = canvas.current!;
-    void import('../fan/fan').then(async ({ Fan }) => {
+    void still().then(() => import('../fan/fan')).then(async ({ Fan }) => {
       if (dead) return; const made = new Fan(node); fan.current = made; made.setInk(inkOf(get()).up);
       made.onPick = index => { links.current?.querySelectorAll('a')[index]?.click(); };
       made.onHover = index => { if (index === was) return; was = index; node.dataset.cursor = index < 0 ? 'none' : projects.find(item => item.id === sheets[index].id)!.title; document.dispatchEvent(new Event('recheck')); };

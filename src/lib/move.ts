@@ -1,10 +1,13 @@
 import { flushSync } from 'react-dom';
-import { splash } from './splash';
+import { slide, slides, splash } from './splash';
 import { get, reducedMotion, resolveTheme, set, type Saved } from '../state/store';
 
 /** How one view gives way to another: `next` rises as a wave, `back` pours down from the top, `open` grows a picture into its viewer, `theme` is one soft shape sweeping across from the top right. The shapes are in splash.ts, the rest of the motion in base.css under "Moving between views". */
 export type Kind = 'next' | 'back' | 'open' | 'theme';
 let running: ViewTransition | null = null;
+const waiting: (() => void)[] = [];
+/** Resolves once no page is on the move: heavy work waits for this, so the motion has the computer to itself. */
+export const still = () => new Promise<void>(resolve => { if (running) waiting.push(resolve); else resolve(); });
 export const canMove = () => typeof document.startViewTransition === 'function' && !reducedMotion();
 
 /** Gives the next wave a project's own two colours instead of the site's. */
@@ -15,8 +18,8 @@ export function move(kind: Kind, update: () => void | Promise<void>) {
   if (!canMove()) { void update(); return; }
   const root = document.documentElement; running?.skipTransition(); root.dataset.turn = kind;
   const mine = running = document.startViewTransition(update);
-  mine.ready.then(() => { if (kind === 'theme') splash('sweep', 860, 0.055); else if (kind !== 'open') splash(kind === 'back' ? 'fall' : 'rise', 640, 0.13); }).catch(() => {}); mine.updateCallbackDone.catch(() => {});
-  void mine.finished.catch(() => {}).then(() => { if (running !== mine) return; running = null; delete root.dataset.turn; delete root.dataset.shot; root.style.removeProperty('--wave-a'); root.style.removeProperty('--wave-b'); named.forEach(node => { node.style.viewTransitionName = ''; }); named.clear(); });
+  mine.ready.then(() => { if (kind === 'theme') splash('sweep', 860, 0.055); else if (kind !== 'open' && slides()) slide(kind === 'back'); else if (kind !== 'open') splash(kind === 'back' ? 'fall' : 'rise', 640, 0.13); }).catch(() => {}); mine.updateCallbackDone.catch(() => {});
+  void mine.finished.catch(() => {}).then(() => { if (running !== mine) return; running = null; delete root.dataset.turn; delete root.dataset.shot; root.style.removeProperty('--wave-a'); root.style.removeProperty('--wave-b'); root.style.removeProperty('--shape-a'); root.style.removeProperty('--shape-b'); waiting.splice(0).forEach(go => go()); named.forEach(node => { node.style.viewTransitionName = ''; }); named.clear(); });
 }
 
 const named = new Set<HTMLElement>(), onScreen = (node: Element) => { const box = node.getBoundingClientRect(); return box.width > 0 && box.bottom > 0 && box.top < innerHeight && box.right > 0 && box.left < innerWidth && getComputedStyle(node).visibility !== 'hidden'; };
@@ -27,10 +30,10 @@ export function tie(name: 'shot' | 'poster', node: HTMLElement | null | undefine
 }
 export const findShown = (selector: string) => [...document.querySelectorAll<HTMLElement>(selector)].find(onScreen);
 
-/* Landing: a page change is finished once the new page is drawn and scrolled to its place. */
+/* Landing: a page change is finished once the new page is drawn, scrolled to its place and done setting itself up. The two turns let React run the page's effects while the picture is held, not during the motion. */
 let done: (() => void) | null = null;
 export const landed = () => { done?.(); };
-export const land = (go: () => void) => new Promise<void>(resolve => { done?.(); const late = window.setTimeout(() => done?.(), 900); done = () => { clearTimeout(late); done = null; resolve(); }; go(); });
+export const land = (go: () => void) => new Promise<void>(resolve => { done?.(); const late = window.setTimeout(() => done?.(), 900); done = () => { clearTimeout(late); done = null; setTimeout(() => setTimeout(resolve)); }; go(); });
 
 /* Places: how far down each page in this tab's history was scrolled, so Back returns to the same spot. */
 const KEY = 'portfolio.places';

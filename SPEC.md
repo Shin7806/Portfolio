@@ -25,7 +25,7 @@
 - Phones get their own sizes, not a shrunken desktop: smaller type, buttons and gaps, no progress bar in the work, and every game fits between the header and the menu.
 - The toolkit gives each tool a keyword and one line. It lists no projects, so it never goes out of date.
 - The résumé on the home page uses the short wording (`short` in `src/resume/data.ts`) in three clear levels, and folds behind "See more" on a phone. The résumé page and the PDF keep the full text.
-- The years slide sideways as you scroll, on phones too. The 2019 picture shows a tablet on purpose: Dhruv designed on one with 2 GB of RAM until 2024.
+- On a computer the years and the two poster rows slide sideways as you scroll; on phones and tablets they are swiped by hand. On phones the logo and light switch leave on the way down and return on the way up. The 2019 picture shows a tablet on purpose: Dhruv designed on one with 2 GB of RAM until 2024.
 - The phone menu is icons only. Phones leave out what is already close by, such as the footer under the contact card.
 - Corners nest: something inside a rounded block takes the block's radius minus the space between them.
 - Anything a visitor changes gets one small note, with Undo when it can be undone.
