@@ -19,16 +19,16 @@ const rest = (raw: number) => { const i = Math.floor(raw); return i + ease(clamp
 
 /** The work: an index with a progress rail on the left, a deck of cards on the right. Scrolling deals the cards; finished ones stay as edges at the top and the next one waits at the bottom. */
 export function Work() {
-  const section = useRef<HTMLElement>(null), deck = useRef<HTMLDivElement>(null), rail = useRef<HTMLElement>(null), hydrated = useHydrated(), [at, setAt] = useState(0), flat = hydrated && reducedMotion();
+  const section = useRef<HTMLElement>(null), deck = useRef<HTMLDivElement>(null), rail = useRef<HTMLElement>(null), pin = useRef<HTMLDivElement>(null), hydrated = useHydrated(), [at, setAt] = useState(0), flat = hydrated && reducedMotion();
   const go = useCallback((to: number) => {
     const host = section.current!, i = clamp(to, 0, LAST); sfx.slot();
     if (reducedMotion()) { deck.current!.children[i].scrollIntoView(); return; }
-    glide(host.getBoundingClientRect().top + scrollY + (host.offsetHeight - innerHeight) * i / LAST);
+    glide(host.getBoundingClientRect().top + scrollY + (host.offsetHeight - pin.current!.offsetHeight) * i / LAST);
   }, []);
   useEffect(() => {
     if (reducedMotion()) return;
     const host = section.current!, cards = [...deck.current!.children] as HTMLElement[]; let frame = 0, now = -1, last = 0, shown = 0, gone = false;
-    const target = () => rest(clamp(-host.getBoundingClientRect().top / Math.max(1, host.offsetHeight - innerHeight)) * LAST);
+    const target = () => rest(clamp(-host.getBoundingClientRect().top / Math.max(1, host.offsetHeight - (pin.current?.offsetHeight ?? innerHeight))) * LAST);
     const place = () => {
       if (!deck.current || gone) return; // A last frame can still arrive while the page is leaving.
       const tall = cards[0].offsetHeight, peek = parseFloat(getComputedStyle(deck.current!).getPropertyValue('--peek'));
@@ -49,7 +49,7 @@ export function Work() {
     return () => { gone = true; cancelAnimationFrame(frame); removeEventListener('scroll', wake); removeEventListener('resize', fit); removeEventListener('keydown', key); };
   }, [go]);
 
-  return <section id="work" ref={section} className="works" data-mark="Work" data-flat={flat || undefined} aria-label="Work" tabIndex={-1} style={{ '--n': LAST, '--bg': items[at].sheet.bg, '--glow': items[at].sheet.glow } as CSSProperties}><div className="works-pin">
+  return <section id="work" ref={section} className="works" data-mark="Work" data-flat={flat || undefined} aria-label="Work" tabIndex={-1} style={{ '--n': LAST, '--bg': items[at].sheet.bg, '--glow': items[at].sheet.glow } as CSSProperties}><div ref={pin} className="works-pin">
     <div className="works-wash" aria-hidden="true" />
     <div className="works-side">
       <header><h2>Work</h2><p className="sr-only" aria-live="polite">Showing {items[at].project.title}</p></header>
