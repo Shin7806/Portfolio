@@ -3,7 +3,7 @@
   :root {
     font-size: 14.5px; --gutter: 16px; --lip: 10px; --inset: 6px; --within: 18px; --panel: 28px; --mid: 18px;
     /* Room the menu takes at the bottom. */
-    --bar-h: calc(56px + max(8px, env(safe-area-inset-bottom)));
+    --bar-h: calc(54px + max(10px, env(safe-area-inset-bottom)));
 
     & body { font-size: 15px; line-height: 1.46; }
     & :is(input:not([type='range']), textarea) { font-size: 16px; }
@@ -15,11 +15,13 @@
     /* Header and menu. The logo leaves with the light switch once the page moves, so nothing sits on top of the text. */
     & .nav { padding: 14px 16px 0; } & .nav-mark { width: 44px; height: 44px; transition: transform 420ms var(--out), opacity 200ms; } & .nav-mark svg { width: 25px; height: 25px; }
     &[data-away] .nav-mark:not(:focus-visible) { transform: scale(.4); opacity: 0; pointer-events: none; }
-    & .nav-bar { left: 12px; right: 12px; bottom: max(8px, env(safe-area-inset-bottom)); padding: 4px; border-radius: 22px; }
-    & .nav-bar :is(a, button) { height: 46px; gap: 3px; padding: 0; border-radius: 18px; font-size: 10.5px; letter-spacing: -.01em; } & .nav-glow { height: 46px; border-radius: 18px; }
-    & .nav-bar .icon svg { width: 19px; height: 19px; } & .nav-bar .icon { place-items: center; }
+    /* The menu: icons only, in one small island like the header's. Screen readers still get the names. */
+    & .nav-bar { left: 50%; right: auto; translate: -50% 0; width: min(310px, 100vw - 24px); bottom: max(10px, env(safe-area-inset-bottom)); padding: 5px; border-radius: 99px; }
+    & .nav-bar :is(a, button) { height: 44px; padding: 0; border-radius: 99px; } & .nav-glow { height: 44px; border-radius: 99px; } & :is(.nav-name, .nav-word, .foot-word) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    & .nav-bar .icon svg { width: 21px; height: 21px; } & .nav-bar .icon { place-items: center; }
     & .nav-bar .nav-light { top: 14px; right: 16px; width: 44px; height: 44px; border-radius: 50%; }
-    & .footer { gap: 2px; padding: 20px 16px calc(var(--bar-h) + 14px); font-size: 13.5px; } & .footer ul { width: 100%; justify-content: space-between; gap: 0 10px; } & .footer :is(a, button) { min-height: 40px; }
+    & .footer { flex-wrap: nowrap; padding: 18px 10px calc(var(--bar-h) + 12px) 16px; font-size: 14px; font-weight: 560; } & .footer p span { display: none; } & .footer ul { flex-wrap: nowrap; gap: 0; } & .footer li:first-child { display: none; } & .footer a { justify-content: center; width: 42px; min-height: 42px; } & .footer a > svg, & .footer a > .icon { display: inline-grid; }
+    & .contact { margin-bottom: calc(var(--bar-h) + 12px); } & .page:has(.contact) .footer, & main:has(.contact) ~ .footer { display: none; }
 
     /* Home */
     & .hero { min-height: 520px; } & .hero h1 { top: 74px; } & .hero-text { bottom: calc(var(--bar-h) + 14px); gap: 14px; } & .hero-text p { font-size: 1.36rem; }
@@ -27,14 +29,21 @@
     & .works { height: calc(100svh + var(--n) * 58svh); } & .works-pin { padding: 12px var(--side) calc(var(--bar-h) + 6px); } & .works-side { padding: 0 10px 8px; min-height: 44px; } & .works-index { display: none; }
     & .work-in { --gap: 12px; } & .work-text { padding-top: 14px; } & .work-text .row { padding-bottom: 0; } & .work-text > p:not(.work-role) { font-size: 1.16rem; line-height: 1.36; }
     @container (max-width: 640px) { & .work-show > div { height: min((100cqw - var(--gap) * 2) / 1.6, 100cqh - 372px); } } @container (max-width: 640px) and (max-height: 580px) { & .work-show > div { height: min((100cqw - var(--gap) * 2) / 1.6, 100cqh - 290px); } }
-    & .brief { margin-top: 0; padding-block: 34px 18px; } & .brief .wrap { gap: 26px; } & .brief-side { gap: 16px; } & .brief-job { gap: 4px; padding: 16px 0 18px; border-top-width: 1.5px; } & .brief-job ul { gap: 6px; margin-top: 9px; } & .brief h3 { font-size: 1.3rem; } & .brief dl { border-top-width: 1.5px; } & .brief dl div { gap: 2px; padding: 11px 0; }
+    & .brief { margin-top: 0; padding-block: 34px 18px; } & .brief .wrap { gap: 0; } & .brief-side { gap: 16px; }
+    /* Only the introduction shows until "See more" is pressed. */
+    & .brief-fold { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows 420ms var(--out), visibility 420ms; } & .brief-fold[data-open] { grid-template-rows: 1fr; visibility: visible; } & .brief-list { min-height: 0; overflow: hidden; }
+    & .brief-part { grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 20px 0 22px; } & .brief-part:first-child { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line); } & .brief-part > h3 { padding: 0; font-size: 1rem; } & .brief-part:last-child { padding-bottom: 6px; }
+    & .brief-item { grid-template-columns: minmax(0, 1fr); gap: 3px; } & .brief-item + .brief-item { margin-top: 22px; } & .brief-item h4 { font-size: 1.36rem; } & .brief-item span { order: 1; font-size: .95rem; } & .brief-item p { order: 2; } & .brief dl { gap: 12px; }
+    & .brief-more { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; height: 46px; margin-top: 18px; border-radius: 16px; background: var(--quiet); font-weight: 640; } & .brief-more .icon { transition: transform 320ms var(--out); } & .brief-more[aria-expanded='true'] .icon { transform: rotate(180deg); }
     & .toolkit { margin-top: 58px; gap: 18px; } & .toolkit-side { gap: 14px; } & .toolkit-side .w-seg { width: 100%; } & .toolkit-side .w-seg button { min-height: 40px; }
     & .toolkit-now { min-height: 0; padding: 16px; border-radius: 22px; } & .toolkit-icon { right: 16px; top: 16px; width: 38px; height: 38px; } & .toolkit-words { min-height: 104px; } & .toolkit-words strong { font-size: 1.5rem; } & .toolkit-words span { margin-top: 3px; font-size: 1.02rem; } & .toolkit-words p { padding-top: 12px; font-size: 1.08rem; }
     & .toolkit-chips { gap: 7px; } & .toolkit-chips li { aspect-ratio: 1.16; border-radius: 17px; gap: 6px; } & .toolkit-chips img { width: 25px; height: 25px; } & .toolkit-chips span { font-size: 11px; }
-    & .years { margin-top: 58px; } & .years-pin { padding: 10px 0 22px; } & .years-row { gap: 12px; } & .years-row li { width: min(68vw, 300px); } & .year { border-radius: 19px; } & .year-text { min-height: 0; padding-top: 13px; } & .year-text h3 { font-size: 1.18rem; } & .year-links a { padding: 7px 0; } & .year-links a:nth-child(n + 4):not(:last-child) { display: none; }
+    & .years { --foot: var(--bar-h); margin-top: 20px; } & .years-head { padding-bottom: 14px; } & .years-head { gap: 6px 10px; } & .years-head .lead { font-size: 1rem; line-height: 1.35; } & .years-pin { padding: 10px 0 14px; } & .years + .band { padding-top: 12px; } & .years-row { gap: 12px; } & .year { border-radius: 19px; } & .year-text { min-height: 0; padding-top: 13px; } & .year-text h3 { font-size: 1.18rem; } & .year-links a { padding: 7px 0; }
     & .band { padding: 58px 0; } & .band-head { gap: 14px; } & .band-rows { margin-top: 20px; gap: 8px; border-radius: 20px; } & .band-rows ul { gap: 8px; } & .band-rows li { height: 148px; } & :is(.band-rows a, .band-rows img) { border-radius: 16px; }
     & .contact-in { padding-block: 60px 18px; gap: 26px; } & .contact h2 { font-size: 15.6vw; } & .contact-text { gap: 18px; } & .contact-text p { font-size: 1.08rem; min-height: 0; }
-    & .card3d-in { padding: 16px; gap: 14px; } & .card3d-face { border-radius: 24px; } & .card3d-in > .sigil { border-radius: 24px 24px 0 0; } & .card3d-top { gap: 40px; } & .card3d-top strong { font-size: 1.75rem; } & .card3d-mail { border-radius: 16px; } & .card3d-links a { aspect-ratio: 1.12; } & .card3d-acts button { width: 44px; height: 44px; border-radius: 14px; }
+    & .card3d-in { padding: 16px; gap: 14px; } & .card3d-face { border-radius: 24px; } & .card3d-in > .sigil { border-radius: 24px 24px 0 0; } & .card3d-top { gap: 40px; } & .card3d-top strong { font-size: 1.75rem; } & .card3d-mail { border-radius: 16px; } 
+    /* Three tiers instead of four: name, email, then profiles and card actions on one row. The résumé, place and download are left out: each is already close by, the download inside Share. */
+    & .card3d-in { grid-template-columns: minmax(0, 1fr) auto; } & :is(.card3d-top, .card3d-mail) { grid-column: 1 / -1; } & .card3d-links { grid-template-columns: repeat(4, 42px); gap: 2px; margin-left: -8px; } & .card3d-links li:last-child, & .card3d-say, & .card3d-acts button:nth-child(2) { display: none; } & .card3d-links a { width: 42px; height: 44px; aspect-ratio: auto; border-radius: 13px; background: none; } & .card3d-acts button { width: 44px; height: 44px; border-radius: 14px; }
 
     & .share { border-radius: 28px; } & .share-in { gap: 12px; padding: 16px; } & .share-link { padding: 4px 4px 4px 14px; gap: 9px; } & .share-link a { font-size: 14px; white-space: nowrap; } & .share-link button { padding: 0 13px; } & .share-in > .row { flex-wrap: nowrap; gap: 6px; } & .share-in > .row .key { flex: auto; } & .share-in > .row .key-face { padding: 13px 8px; } & .share-in > .row .icon { display: none; }
     & .board-bar { bottom: calc(var(--bar-h) + 8px); padding: 4px; } & .board-bar button { height: 44px; } & .drawer .board-bar { bottom: max(12px, env(safe-area-inset-bottom)); }

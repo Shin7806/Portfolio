@@ -7,6 +7,7 @@ import { music, tracks, useMusic } from '../lib/music';
 import { logoPaths } from '../resume/data';
 import { socials } from '../data/content';
 import { profile } from '../data/profile';
+import { BrandIcon, type Brand } from './BrandIcon';
 import { Icon, type IconName } from './Icon';
 import { Toaster } from 'sonner';
 import { say } from './say';
@@ -49,7 +50,7 @@ const links: { to: string; label: string; icon: IconName }[] = [
   { to: '/play', label: 'Playground', icon: 'input' },
 ];
 
-/** Three islands: home on the left, the pages in the middle, the tools on the right. On a phone the pages and tools become a bar at the bottom, and the light switch sits at the top right. A soft pill follows the cursor along the links and rests on the page you are on. */
+/** Three islands: home on the left, the pages in the middle, the tools on the right. On a phone the pages and tools become one island of icons at the bottom, and the light switch sits at the top right. A soft pill follows the cursor along the links and rests on the page you are on. */
 export function Nav() {
   const { pathname } = useLocation(), playing = useMusic(), [open, setOpen] = useState(false), name = playing.own ?? tracks[playing.track].name, home = pathname === '/', list = useRef<HTMLElement>(null), glow = useRef<HTMLSpanElement>(null), [seenOn, setSeenOn] = useState(pathname);
   if (seenOn !== pathname) { setSeenOn(pathname); setOpen(false); }
@@ -61,7 +62,7 @@ export function Nav() {
   return <header className="nav">
     <Link to="/" className="nav-mark" aria-label="Dhruv Poddar, home" data-tip="Home"><Mark size={30} /></Link>
     <div className="nav-bar">
-      <nav ref={list} aria-label="Main" onPointerLeave={() => rest()}><span ref={glow} className="nav-glow" aria-hidden="true" />{links.map(link => <NavLink key={link.to} to={link.to} onClick={sfx.tap} onPointerEnter={over}><Icon name={link.icon} size={20} />{link.label}</NavLink>)}</nav>
+      <nav ref={list} aria-label="Main" onPointerLeave={() => rest()}><span ref={glow} className="nav-glow" aria-hidden="true" />{links.map(link => <NavLink key={link.to} to={link.to} onClick={sfx.tap} onPointerEnter={over}><Icon name={link.icon} size={20} /><span className="nav-name">{link.label}</span></NavLink>)}</nav>
       <div className="nav-tools">
         <button type="button" className="nav-music" data-on={playing.on || undefined} onClick={toggle} aria-label={playing.on ? `Pause music: ${name}` : `Play music: ${name}`} data-tip={playing.on ? `Pause ${name}` : 'Play music'}>{playing.on ? <span className="eq" aria-hidden="true"><i /><i /><i /><i /></span> : <Icon name="play" size={19} />}<span className="nav-word">Music</span></button>
         <button type="button" className="nav-light" aria-label="Light or dark" data-tip="Light or dark" onClick={() => { sfx.tap(); flipTheme(); }}><Icon name="sun" size={20} /><Icon name="moon" size={20} /></button>
@@ -74,10 +75,11 @@ export function Nav() {
   </header>;
 }
 
+/** One quiet row. A phone shows the profiles as icons, and leaves the row out where the contact card already has it all. */
 export function Footer() {
   return <footer className="footer">
-    <p>Dhruv Poddar, {profile.location}</p>
-    <ul><li><Link to="/posters">Posters</Link></li>{socials.map(item => <li key={item.label}><a href={item.href} target="_blank" rel="noopener noreferrer">{item.label}<span className="sr-only"> (opens in a new tab)</span></a></li>)}</ul>
+    <p>Dhruv Poddar<span>, {profile.location}</span></p>
+    <ul><li><Link to="/posters">Posters</Link></li>{socials.map(item => <li key={item.label}><a href={item.href} target="_blank" rel="noopener noreferrer"><BrandIcon name={item.label.toLowerCase() as Brand} size={20} /><span className="foot-word">{item.label}<span className="sr-only"> (opens in a new tab)</span></span></a></li>)}</ul>
   </footer>;
 }
 

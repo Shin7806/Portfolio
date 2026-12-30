@@ -14,6 +14,8 @@ export const person = {
   /** The same line the website's hero shows. */
   availability: profile.availability,
   summary: 'Product designer who ships what I design: from research and design systems to production code, plus the stock, pricing and quotation tools a business runs on, with AI automation built in. Brand work since 2019.',
+  /** `short` is the wording on the home page. The résumé page and the PDF use the full text. */
+  short: 'I design products and write the production code, from research to launch. Brand work since 2019.',
 };
 
 export type Contact = { kind: 'web' | 'linkedin' | 'github' | 'behance' | 'instagram'; label: string; href: string };
@@ -26,7 +28,7 @@ export const contacts: Contact[] = [
   { kind: 'instagram', label: '_shinchan_op', href: 'https://www.instagram.com/_shinchan_op/' },
 ];
 
-export type Role = { title: string; org: string; place?: string; dates: string; summary: string; points: string[] };
+export type Role = { title: string; org: string; place?: string; dates: string; summary: string; short: string; points: string[] };
 export const experience: Role[] = [
   {
     title: 'Product Designer & Full-Stack Developer',
@@ -34,6 +36,7 @@ export const experience: Role[] = [
     place: 'Bengaluru',
     dates: 'Aug 2026 – Present',
     summary: 'Design and build the company’s platforms and the tools its team runs on.',
+    short: 'Designed and built RS360 and rsgl.in, plus staff tools for stock, prices and quotations.',
     points: [
       'Shipped RS360 and rsgl.in, from research and UX to production code.',
       'Built staff tools: stock and price managers, GST quotation builder, logistics matcher, and a map for site-visit notes.',
@@ -45,6 +48,7 @@ export const experience: Role[] = [
     org: 'Independent',
     dates: '2019 – Present',
     summary: 'Brand identities, posters, social content and UI concepts for clients and personal projects.',
+    short: 'Brand identities, posters, social content and UI concepts.',
     points: [],
   },
 ];
@@ -81,12 +85,12 @@ export const certifications = [
 /** Two columns of three, longest names first, so no name has to wrap. */
 export const certificationsByLength = [...certifications].sort((a, b) => b.name.length - a.name.length);
 
-export const skills = [
-  { title: 'Product & UX', items: ['Product strategy', 'UX research', 'Information architecture', 'Interaction design', 'Prototyping', 'Design systems', 'Responsive design'] },
-  { title: 'Visual & brand', items: ['Brand identity', 'Typography', 'Graphic design', 'Product imagery', 'Social & launch content'] },
-  { title: 'Engineering', items: ['React', 'Next.js', 'TypeScript', 'Tailwind CSS', 'three.js', 'Supabase', 'PostgreSQL', 'Git', 'Vercel'] },
+export const skills: { title: string; items: string[]; short?: string }[] = [
+  { title: 'Product & UX', short: 'Research, interaction design, prototyping, design systems', items: ['Product strategy', 'UX research', 'Information architecture', 'Interaction design', 'Prototyping', 'Design systems', 'Responsive design'] },
+  { title: 'Visual & brand', short: 'Identity, typography, graphic design', items: ['Brand identity', 'Typography', 'Graphic design', 'Product imagery', 'Social & launch content'] },
+  { title: 'Engineering', short: 'React, Next.js, TypeScript, Supabase', items: ['React', 'Next.js', 'TypeScript', 'Tailwind CSS', 'three.js', 'Supabase', 'PostgreSQL', 'Git', 'Vercel'] },
   { title: 'Tools', items: ['Figma', 'Photoshop', 'Illustrator', 'Blender', 'VS Code'] },
-  { title: 'AI & automation', items: ['AI coding agents', 'Business workflow automation', 'Data import & matching', 'AI-assisted research', 'AI prototyping'] },
+  { title: 'AI & automation', short: 'Coding agents, workflow automation, data matching', items: ['AI coding agents', 'Business workflow automation', 'Data import & matching', 'AI-assisted research', 'AI prototyping'] },
 ];
 
 export const education = [

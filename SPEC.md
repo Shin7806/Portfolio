@@ -24,6 +24,9 @@
 - While the board is being changed, Reset and Done sit in a dark bar at the bottom of the window, like the header. In the side panel it stays inside the panel.
 - Phones get their own sizes, not a shrunken desktop: smaller type, buttons and gaps, no progress bar in the work, and every game fits between the header and the menu.
 - The toolkit gives each tool a keyword and one line. It lists no projects, so it never goes out of date.
+- The résumé on the home page uses the short wording (`short` in `src/resume/data.ts`) in three clear levels, and folds behind "See more" on a phone. The résumé page and the PDF keep the full text.
+- The years slide sideways as you scroll, on phones too. The 2019 picture shows a tablet on purpose: Dhruv designed on one with 2 GB of RAM until 2024.
+- The phone menu is icons only. Phones leave out what is already close by, such as the footer under the contact card.
 - Corners nest: something inside a rounded block takes the block's radius minus the space between them.
 - Anything a visitor changes gets one small note, with Undo when it can be undone.
 - Everything a visitor changes is saved in their browser under `portfolio.v2`. Nothing is sent anywhere.

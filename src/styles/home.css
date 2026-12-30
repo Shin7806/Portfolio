@@ -64,15 +64,13 @@
 .brief { margin-top: clamp(60px, 10vh, 110px); padding-block: clamp(60px, 11vh, 120px); background: radial-gradient(60% 50% at 100% 0%, color-mix(in srgb, var(--ink-a) 22%, transparent), transparent 70%), var(--card); }
 .brief .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 50px calc(var(--mid) * 1.6); align-items: start; }
 .brief-side { position: sticky; top: calc(var(--inset) + var(--lip) + 52px + var(--lip)); display: grid; gap: 26px; }
-.brief-list { display: grid; }
-.brief-job { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 8px 24px; padding: 26px 0 30px; border-top: 2px solid var(--fg); }
-.brief-job > p { font-weight: 600; }
-.brief h3 { font-size: clamp(1.3rem, 1.9vw, 1.75rem); line-height: 1.12; letter-spacing: -.028em; }
-.brief-job div > p { margin-top: 4px; color: var(--fg-soft); }
-.brief-job ul { display: grid; gap: 8px; margin-top: 14px; }
-.brief dl { display: grid; border-top: 2px solid var(--fg); }
-.brief dl div { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 4px 24px; padding: 14px 0; } .brief dl div + div { border-top: 1px solid var(--line); }
-.brief dt { font-weight: 650; }
+.brief-fold { min-width: 0; } .brief-list { display: grid; } .brief-more { display: none; }
+/* Three levels: the part's name on the left, titles in bold beside it, details in soft text under them. */
+.brief-part { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 8px 24px; padding: 26px 0 34px; border-top: 1px solid var(--line); } .brief-part:first-child { padding-top: 0; border-top: 0; } .brief-part:last-child { padding-bottom: 0; }
+.brief-part > h3 { padding-top: .28em; color: var(--fg-soft); font-size: 1rem; font-weight: 560; line-height: 1.3; letter-spacing: -.01em; }
+.brief-item { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 5px 24px; align-items: baseline; } .brief-item + .brief-item { margin-top: 32px; }
+.brief-item h4 { margin: 0; font-size: clamp(1.35rem, 1.75vw, 1.65rem); font-weight: 720; line-height: 1.12; letter-spacing: -.032em; text-wrap: balance; } .brief-item span { color: var(--fg-soft); font-size: .95rem; white-space: nowrap; } .brief-item b { grid-column: 1 / -1; font-weight: 600; } .brief-item p { grid-column: 1 / -1; max-width: 34em; margin-top: 5px; color: var(--fg-soft); line-height: 1.45; text-wrap: pretty; }
+.brief dl { display: grid; gap: 16px; } .brief dt { font-weight: 660; } .brief dd { margin-top: 1px; color: var(--fg-soft); }
 
 /* The tools as sample chips (home/Toolkit.tsx) */
 .toolkit { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr); gap: 40px calc(var(--mid) * 1.4); align-items: start; margin-top: clamp(80px, 13vh, 140px); } .toolkit-side { display: grid; justify-items: start; gap: 22px; } .toolkit-side .w-seg button { min-height: 42px; padding: 0 17px; font-size: .95rem; }
@@ -82,6 +80,7 @@
 
 /* One poster a year */
 .years { height: 480vh; margin-top: clamp(60px, 10vh, 110px); }
+.years-hold { display: contents; } .years-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 10px var(--mid); padding-bottom: 30px; } .years { scroll-margin-top: 108px; }
 .years-pin { position: sticky; top: var(--inset); margin-inline: var(--side); height: calc(100svh - var(--inset) * 2); min-height: 560px; overflow: hidden; display: flex; align-items: center; border-radius: var(--panel); background: radial-gradient(70% 80% at 100% 100%, #2B3040, transparent 70%), radial-gradient(60% 70% at 0% 0%, #24262C, transparent 70%), #111214; color: #F4F5F6; }
 .years-row { display: flex; gap: var(--mid); padding: 72px var(--lip) 0; will-change: transform; }
 .years-row li { flex: none; width: min(32vw, 54svh); }
@@ -143,10 +142,9 @@
   .works-deck { --peek: 50px; } .work-card { border-radius: 24px; } .work-bar { height: 50px; } .work-bar b { font-size: 1.15rem; }
   .works[data-flat] .works-side { position: relative; top: 0; height: auto; }
   .brief .wrap { grid-template-columns: minmax(0, 1fr); } .brief-side { position: static; }
-  .brief-job, .brief dl div { grid-template-columns: minmax(0, 1fr); }
   .toolkit { grid-template-columns: minmax(0, 1fr); } .toolkit-chips { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; } .toolkit-chips li { border-radius: 20px; gap: 7px; } .toolkit-chips span { font-size: .74rem; } .toolkit-chips img { width: 28px; height: 28px; }
-  .years { height: auto; } .years-pin { position: static; height: auto; min-height: 0; padding: 54px 0 46px; }
-  .years-row { overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-top: 0; scroll-padding-inline: var(--lip); gap: 16px; } .years-row li { width: min(76vw, 380px); scroll-snap-align: start; } .year { max-height: none; }
+  .years { height: auto; } .years-pin { position: static; height: auto; min-height: 0; padding: 20px 0 24px; } .years-head { padding-bottom: 18px; }
+  .years-row { overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-top: 0; scroll-padding-inline: var(--lip); gap: 16px; } .years-row li { width: min(76vw, 380px); scroll-snap-align: start; } .year { max-height: none; } .year-text { min-height: 0; } .year-links { flex-wrap: nowrap; white-space: nowrap; } .year-links a { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; } .year-links a:nth-child(n + 3) { display: none; }
   .contact { min-height: 0; } .contact-in { grid-template-columns: minmax(0, 1fr); padding-block: 90px 44px; gap: 44px; } .contact h2 { font-size: 17.5vw; } .card3d { justify-self: stretch; width: 100%; } .card3d-in { --rx: 0deg; --ry: 0deg; padding: 22px; gap: 22px; } .card3d-links { gap: 8px; } .card3d-links a { border-radius: 16px; } .card3d-say { font-size: .88rem; } .card3d-mail { padding-left: 14px; gap: 9px; } .card3d-mail a { font-size: .97rem; } .share .key-face { padding-inline: 17px; }
 }
 /* Tablets keep the menu at the top, so the work starts below it. */
@@ -159,6 +157,11 @@
 /* In a small landscape window the picture grows to the height of the text. */
 @container deck (min-width: 761px) and (max-width: 1030px) and (min-aspect-ratio: 1 / 1) { .work-show > div { aspect-ratio: auto; height: min(400px, 100cqh - var(--gap) * 2); } .work-shots { display: none; } }
 @container (max-width: 640px) and (max-height: 580px) { .work-text dl { display: none; } .work-text dl + .row { margin-top: auto; } }
+/* A phone or an upright tablet: heading and posters hold still while the row slides past. */
+@media (max-width: 899px) and (min-height: 520px) and (prefers-reduced-motion: no-preference) {
+  .years { --w: min(76vw, 380px); height: calc(100svh - var(--foot) + 7 * var(--w)); --foot: 0px; scroll-margin-top: 0; } .years-hold { position: sticky; top: 0; display: flex; flex-direction: column; justify-content: center; height: calc(100svh - var(--foot)); }
+  .years-row { overflow: visible; } .years-row li { width: var(--w); } .year { aspect-ratio: auto; height: min(calc(var(--w) * 1.36), calc(100svh - var(--foot) - 300px)); }
+}
 @media (prefers-reduced-motion: reduce) { .years { height: auto; } .years-pin { position: static; height: auto; min-height: 0; padding: 70px 0 56px; } .years-row { overflow-x: auto; padding-top: 0; } .band-rows ul { overflow-x: auto; width: 100%; } .band-rows li { flex: none; } }
 /* On phones the picture gives way to the text, so the buttons always fit. */
 @container (max-width: 640px) { .work-show > div { width: 100%; aspect-ratio: auto; height: min((100cqw - var(--gap) * 2) / 1.6, 100cqh - 394px); } }
