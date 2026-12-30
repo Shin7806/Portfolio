@@ -8,14 +8,17 @@ import { toys } from './games/list';
 import { stories, storyMeta } from './data/work';
 
 /** Every indexable page. `source` is the lazy page module, whose CSS must be linked in the built HTML. */
-export type Page = PageMeta & { path: string; source?: string; updated: string; image: string; data: object[] };
+export type Page = PageMeta & { path: string; source?: string; updated: string; image: string; data: object[]; /** Left out of the sitemap, so search engines spend their visits on the pages that matter. Still open to them. */ minor?: boolean };
 
 /** Bump a page's date when its content really changes: search engines use it to decide what to fetch again. */
-const updated: Record<string, string> = { '/': '2026-12-29', '/work/': '2026-12-29', '/play/': '2026-12-29', '/posters/': '2026-12-29', '/resume/': '2026-12-29' };
+const updated: Record<string, string> = { '/': '2026-12-30', '/work/': '2026-12-30', '/play/': '2026-12-30', '/posters/': '2026-12-30', '/resume/': '2026-12-30' };
 
 export function pages(site: string): Page[] {
   const person = {
-    '@type': 'Person', '@id': `${site}/#person`, name: siteName, url: `${site}/`, jobTitle: profile.role, email: `mailto:${profile.email}`,
+    '@type': 'Person', '@id': `${site}/#person`, name: siteName, alternateName: 'Shinchan GFX', url: `${site}/`, description: seo.home.description, jobTitle: profile.role,
+    // Several people share this name; the workplace and college tell search engines which one this is.
+    worksFor: { '@type': 'Organization', name: 'RadheShyam Laminates', address: { '@type': 'PostalAddress', addressLocality: 'Bengaluru', addressCountry: 'IN' } }, alumniOf: { '@type': 'CollegeOrUniversity', name: 'ASC Degree College' },
+    email: `mailto:${profile.email}`,
     address: { '@type': 'PostalAddress', addressLocality: 'Bengaluru', addressCountry: 'IN' },
     knowsAbout: ['Product design', 'UX design', 'Interface design', 'Design systems', '3D modelling', 'Brand identity', 'Front-end development'],
     sameAs: ['https://www.linkedin.com/in/dhruvpoddar/', 'https://github.com/Shin7806', 'https://www.behance.net/shinchangfx', 'https://www.instagram.com/_shinchan_op/'],
@@ -36,7 +39,7 @@ export function pages(site: string): Page[] {
         crumbs(['Work', '/work/'], [story.title, path])], image, story.updated);
     }),
     page('/play/', seo.play, 'src/pages/PlayIndex.tsx', [website, person, { ...base('CollectionPage', '/play/', seo.play), author }, crumbs(['Playground', '/play/'])]),
-    ...toys.map(toy => page(`/play/${toy.id}/`, playMeta(toy), 'src/pages/PlayGame.tsx', [website, person, { ...base('WebPage', `/play/${toy.id}/`, playMeta(toy)), author }, crumbs(['Playground', '/play/'], [toy.name, `/play/${toy.id}/`])], '/og-image.png', updated['/play/'])),
+    ...toys.map(toy => ({ ...page(`/play/${toy.id}/`, playMeta(toy), 'src/pages/PlayGame.tsx', [website, person, { ...base('WebPage', `/play/${toy.id}/`, playMeta(toy)), author }, crumbs(['Playground', '/play/'], [toy.name, `/play/${toy.id}/`])], '/og-image.png', updated['/play/']), minor: true })),
     page('/posters/', seo.posters, 'src/pages/PostersPage.tsx', [website, person, { ...base('CollectionPage', '/posters/', seo.posters), author }, crumbs(['Posters', '/posters/'])]),
     page('/resume/', seo.resume, 'src/pages/ResumePage.tsx', [website, person, { ...base('ProfilePage', '/resume/', seo.resume), mainEntity: author }, crumbs(['Résumé', '/resume/'])]),
   ];

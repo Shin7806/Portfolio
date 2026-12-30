@@ -50,10 +50,11 @@ const entries = await Promise.all(all.map(async page => {
   const file = path.join(out, page.path, 'index.html');
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.writeFileSync(file, head(page).replace('<div id="root"></div>', () => `<div id="root">${body}</div>`));
+  if (page.minor) return '';
   const images = [...new Set([...body.matchAll(/<img\b[^>]*?\ssrc="(\/(?:work|archive|projects)\/[^"]+)"/g)].map(match => match[1]))];
   return `  <url>\n    <loc>${site}${page.path}</loc>\n    <lastmod>${page.updated}</lastmod>\n${images.map(src => `    <image:image><image:loc>${site}${src}</image:loc></image:image>\n`).join('')}  </url>`;
 }));
-fs.writeFileSync(`${out}/sitemap.xml`, `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${entries.join('\n')}\n</urlset>\n`);
+fs.writeFileSync(`${out}/sitemap.xml`, `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${entries.filter(Boolean).join('\n')}\n</urlset>\n`);
 
 // Addresses of the older site that search engines still know. GitHub Pages has no redirect rules, so each gets a page that forwards.
 for (const [from, to] of [['archive', '/posters/'], ['timeline', '/#years']]) {

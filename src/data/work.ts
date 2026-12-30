@@ -65,7 +65,7 @@ export const stories: Story[] = [
     slug: 'rs360',
     title: 'RS360',
     kind: 'commerce platform case study',
-    updated: '2026-12-29',
+    updated: '2026-12-30',
     tagline: 'A digital catalogue and commerce platform for RadheShyam Laminates, a Bengaluru supplier of laminates and architectural hardware with more than 25 years in the trade.',
     intro: 'RadheShyam carries a 7,000+ laminate range and hardware from 22+ brands, and choosing from it used to mean leafing through bulky printed catalogues. The work was to turn a complex offline catalogue business into one digital experience that connects product information, pricing, customer journeys and internal operations.',
     meta: [
@@ -93,7 +93,7 @@ export const stories: Story[] = [
     slug: 'rsgl',
     title: 'RSGL',
     kind: 'Radheshyam Greenlam’s laminate website and 3D room visualizer case study',
-    updated: '2026-12-29',
+    updated: '2026-12-30',
     tagline: 'The website and stock system for an authorised Greenlam laminate distributor. Find any shade by its code, see it in a room, and ask for a quote.',
     intro: 'Radheshyam Greenlam supplies laminates across Karnataka. Its old website showed none of its stock. I designed and built a new one, with a visualizer that puts any shade on real-looking cabinets and walls.',
     stats: [
@@ -148,7 +148,7 @@ export const stories: Story[] = [
     slug: 'linknest',
     title: 'LinkNest',
     kind: 'video bookmarking app case study',
-    updated: '2026-12-29',
+    updated: '2026-12-30',
     tagline: 'A private library for video links and the moments in them worth returning to: save from anywhere, mark the second that matters, search what you wrote. It runs in the browser, with no account and no server.',
     intro: 'A bookmark keeps the video but not the reason you saved it. I wanted the useful part of a video to be as easy to get back to as the link. LinkNest saves links from YouTube, Vimeo, Instagram, TikTok, X, Google Drive and plain video files, lets you mark a moment while it plays and give it a name, and finds that moment again from one search box. I designed and built it, and released it on 2 December 2026.',
     meta: [
@@ -204,7 +204,7 @@ export const stories: Story[] = [
     slug: 'vesper',
     title: 'Vesper',
     kind: '3D concept speaker in Blender and three.js',
-    updated: '2026-12-29',
+    updated: '2026-12-30',
     tagline: 'A concept speaker that plays to one person and leaves the rest of the table quiet. Modelled in Blender, then brought to the browser, where you can take it apart.',
     intro: 'You want music. The person across the table wants quiet. Headphones shut you off, and a speaker fills the room. For a while I’d been imagining something in between: a beautiful object that builds the sound around you and disturbs no one else. Vesper is that idea, modelled down to the screws.',
     stats: [
@@ -257,7 +257,7 @@ export const stories: Story[] = [
     slug: 'rittai',
     title: 'rittai',
     kind: 'blueprint and picture to 3D web page tool',
-    updated: '2026-12-27',
+    updated: '2026-12-30',
     tagline: 'Give Claude Code a blueprint or a picture of an object. Get a 3D page where it turns, comes apart and goes back together.',
     intro: 'A blueprint is flat. So is a photo. Showing the object in 3D normally takes modelling skills and a lot of time. I wanted it to take one message: send a picture, get an interactive page, and keep the object’s own art style. That became rittai (立体, Japanese for “solid”), a free skill for Claude Code.',
     meta: [
@@ -308,7 +308,7 @@ export const stories: Story[] = [
     slug: 'skillbridge',
     title: 'SkillBridge',
     kind: 'skill-swap platform case study',
-    updated: '2026-12-29',
+    updated: '2026-12-30',
     tagline: 'A free peer-to-peer skill exchange: teach something you know, learn something you want, and no money changes hands.',
     intro: 'SkillBridge pairs people whose skills fit both ways, so each can teach what the other wants to learn. This is the second version: I audited the first build, rethought the product around a single idea, the swap, and rebuilt it full stack, with every rule that matters enforced by the database.',
     meta: [
@@ -338,7 +338,7 @@ export const stories: Story[] = [
     slug: 'neurotwin',
     title: 'NeuroTwin',
     kind: 'AI productivity app case study',
-    updated: '2026-12-29',
+    updated: '2026-12-30',
     tagline: 'A productivity app design that brings sleep, focus and habits onto one screen, with a daily check-in and a focus timer. Every element was drawn by hand in Figma, without AI.',
     intro: 'NeuroTwin is a product design case study. I took it through the full cycle, from research to high-fidelity UI and a design system, covering onboarding, the dashboard, the productivity tools and settings. The product idea uses AI; the design work did not. I drew every element from scratch in Figma.',
     meta: [
@@ -363,7 +363,7 @@ export const stories: Story[] = [
     slug: 'logofolio',
     title: 'LogoFolio',
     kind: 'logo design collection',
-    updated: '2026-12-29',
+    updated: '2026-12-30',
     tagline: 'Logos for real people and companies who use them: lettering, characters and symbols, each drawn from scratch without AI.',
     intro: 'LogoFolio 2025, Collection I gathers identity work across four kinds of mark: anime logotypes, illustrated character marks, text logos and symbols.',
     meta: [
